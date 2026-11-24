@@ -5,7 +5,7 @@
 <script>
   (function() {
     // ⚠️ अपना नया Deployment URL यहाँ पेस्ट करें
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyL-jJacMaVR-w9LWQfVgMBIwOSexKvqDPXcjaoSJJLZ-gtZwbHweauUsYgU_Pwf1gPyg/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQimfqKDYopolgBM7FB0sWlhHzgcgfW3B1UjBtDBNuwYGTLVuFthMc7qThFUtHAmTh_g/exec";
 
     function createHandler(successCallback, failureCallback) {
       return new Proxy({}, {
@@ -1272,20 +1272,31 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
         </div>
 
     <script>
-    // 🔐 बायोमेट्रिक / फिंगरप्रिंट लॉगिन इंजन
+    // 🔐 बायोमेट्रिक / फिंगरप्रिंट लॉगिन इंजन (हार्डवेयर डिटेक्शन व प्रॉपर फ़ॉलबैक सहित)
     async function loginWithBiometrics() {
         var name = document.getElementById('readerDropdown').value;
         if (!name) return alert("कृपया पहले अपना नाम चुनें!");
 
         if (!window.PublicKeyCredential) {
-            return alert("🚨 आपके डिवाइस/ब्राउज़र में बायोमेट्रिक सपोर्ट उपलब्ध नहीं है!");
+            return alert("🚨 इस ब्राउज़र या ऐप में बायोमेट्रिक सुविधा उपलब्ध नहीं है। कृपया पिन से लॉगिन करें।");
+        }
+
+        // डिवाइस में बायोमेट्रिक सेंसर की मौजूदगी की जांच
+        var isAvailable = false;
+        try {
+            if (PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
+                isAvailable = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+            }
+        } catch(e) { isAvailable = false; }
+
+        if (!isAvailable) {
+            return alert("🚨 आपके मोबाइल में बायोमेट्रिक/फिंगरप्रिंट सेंसर नहीं मिला या स्क्रीन लॉक चालू नहीं है। कृपया पिन दर्ज करके लॉगिन करें।");
         }
 
         try {
             var savedBioUser = localStorage.getItem("bio_registered_user");
             if (savedBioUser && savedBioUser === name) {
-                // पहले से रजिस्टर्ड फिंगरप्रिंट से सत्यापन
-                showThinAlert("👆 फिंगरप्रिंट या फेस लॉक स्कैन करें...", false);
+                showThinAlert("👆 फिंगरप्रिंट या स्क्रीन लॉक स्कैन करें...", false);
                 
                 var challenge = new Uint8Array(32);
                 window.crypto.getRandomValues(challenge);
@@ -1304,49 +1315,59 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                 launchDashboard();
                 triggerSilentBackgroundDataDownload();
             } else {
-                // पहली बार फिंगरप्रिंट लिंक करना (पिन सत्यापन के बाद)
                 var pin = document.getElementById('loginPin').value;
-                if (!pin) return alert("पहली बार फिंगरप्रिंट रजिस्टर करने के लिए लॉगिन पिन दर्ज करना अनिवार्य है!");
+                if (!pin) return alert("पहली बार फिंगरप्रिंट लिंक करने के लिए पहले 6 अंकों का पिन दर्ज करें!");
 
                 document.getElementById('loginLoader').style.display = "block";
                 google.script.run.withSuccessHandler(async function(res) {
                     document.getElementById('loginLoader').style.display = "none";
                     if(res && (res.success === true || res === true || res.readerName)) {
-                        
-                        var challenge = new Uint8Array(32);
-                        window.crypto.getRandomValues(challenge);
-                        var userId = new Uint8Array(16);
-                        window.crypto.getRandomValues(userId);
+                        try {
+                            var challenge = new Uint8Array(32);
+                            window.crypto.getRandomValues(challenge);
+                            var userId = new Uint8Array(16);
+                            window.crypto.getRandomValues(userId);
 
-                        await navigator.credentials.create({
-                            publicKey: {
-                                challenge: challenge,
-                                rp: { name: "DvVNL Billing Tool" },
-                                user: {
-                                    id: userId,
-                                    name: name,
-                                    displayName: name
-                                },
-                                pubKeyCredParams: [{ alg: -7, type: "public-key" }],
-                                authenticatorSelection: { userVerification: "required" },
-                                timeout: 60000
-                            }
-                        });
+                            await navigator.credentials.create({
+                                publicKey: {
+                                    challenge: challenge,
+                                    rp: { name: "DvVNL Billing Tool" },
+                                    user: {
+                                        id: userId,
+                                        name: name,
+                                        displayName: name
+                                    },
+                                    pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+                                    authenticatorSelection: { 
+                                        authenticatorAttachment: "platform",
+                                        userVerification: "required" 
+                                    },
+                                    timeout: 60000
+                                }
+                            });
 
-                        localStorage.setItem("bio_registered_user", name);
-                        loggedInReader = toTitleProperCase(name);
-                        localStorage.setItem("mtr_reader_session_lock", loggedInReader);
-                        alert("🎉 बायोमेट्रिक (Fingerprint) सफलतापूर्वक लिंक हो गया है! अब आप बिना पिन के फिंगरप्रिंट से लॉगिन कर सकते हैं।");
-                        launchDashboard();
-                        triggerSilentBackgroundDataDownload();
+                            localStorage.setItem("bio_registered_user", name);
+                            loggedInReader = toTitleProperCase(name);
+                            localStorage.setItem("mtr_reader_session_lock", loggedInReader);
+                            alert("🎉 फिंगरप्रिंट सफलतापूर्वक लिंक हो गया है! अगली बार आप सीधे फिंगरप्रिंट से लॉगिन कर सकेंगे।");
+                            launchDashboard();
+                            triggerSilentBackgroundDataDownload();
+                        } catch(regErr) {
+                            console.error("Biometric Reg Error:", regErr);
+                            alert("⚠️ फिंगरप्रिंट लिंक नहीं हो सका। कृपया अपने फ़ोन सेटिंग्स में फ़िंगरप्रिंट/फ़ेस लॉक सेट करें और दोबारा प्रयास करें।");
+                        }
                     } else {
                         alert("🚨 पिन गलत है, बायोमेट्रिक लिंक नहीं हो सका!");
                     }
                 }).verifyReaderLogin(name, pin);
             }
         } catch (err) {
-            console.error("Biometric Error:", err);
-            showThinAlert("⚠️ बायोमेट्रिक सत्यापन रद्द या फेल हो गया!", true);
+            console.error("Biometric Verification Error:", err);
+            if (err.name === "NotAllowedError") {
+                showThinAlert("⚠️ बायोमेट्रिक सत्यापन रद्द किया गया!", true);
+            } else {
+                alert("🚨 बायोमेट्रिक डिवाइस से संपर्क नहीं हो सका। कृपया पिन से लॉगिन करें।");
+            }
         }
     }
     </script>
@@ -2738,116 +2759,28 @@ function getRobustKey(obj, searchKey) {
                 if(savedRepType) openReportGroupView(savedRepType);
             }
             
-            // 🚀 SPLASH SCREEN PAR DATA DOWNLOAD ENGINE (10 Second tak Splash Screen par hi rahega)
+            // 🚀 APPSHEET STYLE INSTANT LAUNCH ENGINE (0-Second Splash, Instant Local Data Load)
             var splash = document.getElementById('appSplashScreen');
-            var downloadCompletedOrFailed = false;
-            
-            // Splash Screen update karein - loading text
-            var splashStatusNode = document.querySelector('.splash-status-line span');
-            if (splashStatusNode) {
-                splashStatusNode.innerText = "डेटा डाउनलोड हो रहा है, कृपया प्रतीक्षा करें...";
+            if (splash) {
+                splash.style.setProperty("display", "none", "important");
+                splash.style.setProperty("visibility", "hidden", "important");
+                splash.style.setProperty("opacity", "0", "important");
+                splash.style.setProperty("z-index", "-9999", "important");
             }
-            
-            // Function jo splash ko hide karega
-            var hideSplashAndOpenApp = function() {
-                if (downloadCompletedOrFailed) return;
-                downloadCompletedOrFailed = true;
-                if (splash) {
-                    splash.style.setProperty("display", "none", "important");
-                    splash.style.setProperty("visibility", "hidden", "important");
-                    splash.style.setProperty("opacity", "0", "important");
-                    splash.style.setProperty("z-index", "-9999", "important");
-                }
-            };
-            
-            if (navigator.onLine) {
-                if (window.isDesktopDevice) {
-                    // Desktop: 2 second baad splash hatayega, background mein silent download chalega
-                    setTimeout(function() {
-                        hideSplashAndOpenApp();
-                        showThinAlert("🖥️ कंप्यूटर मोड: LAST UPDATED बार पर क्लिक करके लाइव डेटा लोड करें।", true);
-                    }, 2000);
-                    
-                    // Desktop par bhi silent download trigger karein
-                    setTimeout(function() {
-                        triggerSilentBackgroundDataDownload();
-                    }, 2500);
-                    
-                } else {
-                    // 📱 MOBILE: Splash screen par hi data download karein, minimum 10 second dikhayein
-                    var splashStartTime = new Date().getTime();
-                    var MIN_SPLASH_TIME = 10000; // 10 second minimum
-                    
-                    showThinAlert("⚡ डेटा डाउनलोड हो रहा है, कृपया प्रतीक्षा करें...", false);
-                    
-                    // 🔊 VOICE — SPLASH SCREEN DIKHTE HI TURANT BAJAO (1 second delay se)
-                    var voiceAlreadyPlayed = false;
-                    var playDownloadVoice = function(successFlag) {
-                        if (voiceAlreadyPlayed) return;
-                        voiceAlreadyPlayed = true;
-                        
-                        try {
-                            var hrNow = new Date().getHours();
-                            var greetVoice = "Good Morning";
-                            if(hrNow >= 12 && hrNow < 17) greetVoice = "Good Afternoon";
-                            else if(hrNow >= 17 && hrNow < 21) greetVoice = "Good Evening";
-                            else if(hrNow >= 21 || hrNow < 5) greetVoice = "Good Night";
-                            
-                            var readerNameProper = toTitleProperCase(loggedInReader || "User");
-                            var voiceMsg = greetVoice + " " + readerNameProper + " जी, आपका डेटा डाउनलोड हो रहा है। कृपया प्रतीक्षा करें।";
-                            console.log("🔊 Voice Triggered from Splash:", voiceMsg);
-                            speakHindiVoice(voiceMsg);
-                        } catch(ve) {
-                            console.error("Voice error:", ve);
-                        }
-                    };
-                    
-                    // 🎯 VOICE TURANT TRIGGER — 1 second baad (splash screen dikhte hi)
-                    setTimeout(function() {
-                        playDownloadVoice(false);
-                    }, 1000);
 
-                    // Data download trigger karein
-                    executeSafeSyncAndDownloadWorkflow(function() {
-                        var elapsedTime = new Date().getTime() - splashStartTime;
-                        var remainingTime = MIN_SPLASH_TIME - elapsedTime;
-                        
-                        if (remainingTime > 0) {
-                            setTimeout(function() {
-                                hideSplashAndOpenApp();
-                                setTimeout(function() {
-                                    autoTriggerSilentDownloadIfStale();
-                                }, 500);
-                            }, remainingTime);
-                        } else {
-                            hideSplashAndOpenApp();
-                            setTimeout(function() {
-                                autoTriggerSilentDownloadIfStale();
-                            }, 500);
-                        }
-                    });
-                    
-                    // Safety fallback: 15 second baad har haal mein splash hata do
-                    setTimeout(function() {
-                        hideSplashAndOpenApp();
-                    }, 15000);
-                }
-            } else {
-                // Internet off hai
-                var splashStartTimeOffline = new Date().getTime();
+            // स्क्रीन पर तुरंत लोकल डेटा दिखाएँ
+            refreshActiveDataViews();
+
+            // बैकग्राउंड में साइलेंट सिंक और नया डेटा डाउनलोड शुरू करें
+            if (navigator.onLine) {
                 setTimeout(function() {
-                    hideSplashAndOpenApp();
-                    showThinAlert("⚠️ इंटरनेट बंद है! केवल ऑफलाइन डेटा दिखाया जा रहा है।", true);
-                    
-                    // Internet online hone par auto-download trigger
-                    window.addEventListener('online', function() {
-                        setTimeout(function() {
-                            if (navigator.onLine) {
-                                autoTriggerSilentDownloadIfStale();
-                            }
-                        }, 1000);
-                    }, { once: true });
-                }, 2000);
+                    executeSafeSyncAndDownloadWorkflow(function() {
+                        // नया डेटा आने पर स्क्रीन को चुपचाप अपडेट कर देगा
+                        refreshActiveDataViews();
+                    });
+                }, 400);
+            } else {
+                showThinAlert("⚠️ ऑफलाइन मोड: लोकल डेटा प्रदर्शित है।", true);
             }
 
             // 📢 1 घंटे से पुराने डेटा की तुरंत जांच एवं वॉयस अनाउंसमेंट
@@ -3148,21 +3081,22 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
     }
 }
 
-    function triggerSilentBackgroundDataDownload(onComplete, isManualClick) {
+    function triggerSilentBackgroundDataDownload(onComplete, isManualClick, retryCount) {
         if (!loggedInReader) { if(onComplete) onComplete(); return; }
         
+        var currentAttempt = (typeof retryCount === 'number') ? retryCount : 1;
+        var maxAttempts = 3;
+
         var syncIcon = document.getElementById('syncRotateIcon');
         if (syncIcon) syncIcon.className = "fa-solid fa-arrows-rotate fa-spin";
 
-        if (isDownloadingMasterData) {
+        if (isDownloadingMasterData && currentAttempt === 1) {
             console.log("⏸️ Download already in progress, skipping");
             if(onComplete) onComplete();
             return;
         }
 
-        // 🛡️ नया: Cooldown चेक — अगर 2 मिनट के अंदर दोबारा ट्रिगर हो रहा है तो इग्नोर करें
-        // (लेकिन Manual Click पर cooldown bypass करें, ताकि यूजर खुद दबाकर तुरंत डाउनलोड कर सके)
-        if (!isManualClick && !canTriggerDownload()) {
+        if (!isManualClick && currentAttempt === 1 && !canTriggerDownload()) {
             console.log("⏸️ Download cooldown active, silently skipping");
             if (syncIcon) syncIcon.className = "fa-solid fa-cloud-arrow-down";
             if(onComplete) onComplete();
@@ -3170,30 +3104,56 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
         }
         
         isDownloadingMasterData = true;
-        markDownloadTriggered(); // 🛡️ टाइमस्टैम्प सेट करें
+        markDownloadTriggered();
 
-        var isCurrentUserAdmin = loggedInReader && (loggedInReader.toUpperCase() === "ANURAG SHAKYA" || loggedInReader.toUpperCase() === "ADMIN");
-        showThinAlert("⚡ डेटा डाउनलोड हो रहा है, कृपया प्रतीक्षा करें...", false);
+        showThinAlert("⚡ डेटा डाउनलोड प्रयास (" + currentAttempt + "/" + maxAttempts + ") जारी है...", false);
 
-        // ⏱️ टाइमआउट को 10 सेकंड से बढ़ाकर 90 सेकंड किया गया ताकि भारी डेटा पूरा लोड हो सके
+        var downloadTimedOut = false;
         var fallbackTimer = setTimeout(function() {
-    if (isDownloadingMasterData) {
-        isDownloadingMasterData = false;
-        window.downloadFailedFlag = true;
-        if (syncIcon) syncIcon.className = "fa-solid fa-cloud-arrow-down";
-        showThinAlert("⚠️ सर्वर से प्रतिक्रिया में अधिक समय लग रहा है, पुनः प्रयास करें!", true);
-        refreshActiveDataViews();
-        if (onComplete) onComplete();
-    }
-}, 90000);
+            downloadTimedOut = true;
+            handleDownloadFailure("Request Timeout");
+        }, 45000);
 
-        // 🚀 सभी रीडर्स का डेटाबेस मंगाएं ताकि MR लॉगिन पर भी Top-5 / Last-5 लीडरबोर्ड सही दिखे
+        function handleDownloadFailure(errReason) {
+            clearTimeout(fallbackTimer);
+            console.warn("Download attempt " + currentAttempt + " failed:", errReason);
+            
+            if (currentAttempt < maxAttempts) {
+                showThinAlert("⚠️ प्रयास " + currentAttempt + " विफल! दोबारा कोशिश कर रहे हैं...", false);
+                setTimeout(function() {
+                    triggerSilentBackgroundDataDownload(onComplete, isManualClick, currentAttempt + 1);
+                }, 2000);
+            } else {
+                isDownloadingMasterData = false;
+                window.downloadFailedFlag = true;
+                if (syncIcon) syncIcon.className = "fa-solid fa-cloud-arrow-down";
+                showThinAlert("🚨 नया डेटा डाउनलोड नहीं हो पाया! कृपया इंटरनेट चेक करें।", true);
+                
+                // 🔊 3 बार फेल होने पर हिंदी में स्पष्ट वॉयस अलर्ट
+                speakHindiVoice("नया डेटा डाउनलोड नहीं हो पाया है, कृपया दोबारा प्रयास करें");
+                
+                if (onComplete) onComplete();
+            }
+        }
+
         var targetUserParam = "ALL";
         
-        google.script.run.withSuccessHandler(function(bulkData) {
-    try {
-        window.downloadFailedFlag = false;
-        if (bulkData && bulkData.consumers && bulkData.consumers.length > 0) {
+        google.script.run
+            .withFailureHandler(function(error) {
+                if (!downloadTimedOut) handleDownloadFailure(error);
+            })
+            .withSuccessHandler(function(bulkData) {
+                clearTimeout(fallbackTimer);
+                if (downloadTimedOut) return;
+
+                if (!bulkData || !bulkData.consumers || bulkData.consumers.length === 0) {
+                    handleDownloadFailure("Empty response");
+                    return;
+                }
+
+                try {
+                    window.downloadFailedFlag = false;
+                    if (bulkData && bulkData.consumers && bulkData.consumers.length > 0) {
                     
                     // 🚀 SPEED BOOST 2: अल्ट्रा-फास्ट बल्क मेमोरी बैचिंग
                     globalReportsDatabaseCache = bulkData.consumers;
@@ -3272,13 +3232,14 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
                                 }
                             }
                             
-                            if (document.getElementById('formView').style.display !== "block") {
-                                refreshActiveDataViews();
-                            } else {
-                                updateSummaryStatsRaw(); 
-                            }
-                            
-                            showThinAlert("✅ डेटा अपडेट हो गया!", true);
+                            // 🚀 AppSheet Style Live View Sync
+                                            if (document.getElementById('formView').style.display !== "block") {
+                                                refreshActiveDataViews();
+                                            } else {
+                                                updateSummaryStatsRaw(); 
+                                            }
+                                            
+                                            showThinAlert("⚡ नया डेटा लाइव सिंक हो गया!", true);
 
                         } catch(e) {
                             console.error("UI update error:", e);
@@ -4180,10 +4141,12 @@ function triggerGlobalDataReRender() {
             switchTab('summary');
             
             if (bottomBar) {
+                var adminAlertBtn = isAdmin ? '<button class="tab-btn" id="btn-sub-notify" onclick="switchTab(\'notifyadmin\')"><i class="fa-solid fa-bell" style="color:#facc15;"></i><span>अलर्ट भेजें</span></button>' : '';
                 bottomBar.innerHTML = 
                     '<button class="tab-btn active" id="btn-sub-dash" onclick="switchDashboardSubView(\'cards\')"><i class="fa-solid fa-chart-simple"></i><span>डैशबोर्ड</span></button>' +
                     '<button class="tab-btn" id="btn-sub-sumcards" onclick="switchDashboardSubView(\'summarycards\')"><i class="fa-solid fa-boxes-stacked"></i><span>समरी कार्ड्स</span></button>' +
-                    '<button class="tab-btn" id="btn-sub-datesum" onclick="switchDashboardSubView(\'datereport\')"><i class="fa-solid fa-calendar-check"></i><span>डेट समरी</span></button>';
+                    '<button class="tab-btn" id="btn-sub-datesum" onclick="switchDashboardSubView(\'datereport\')"><i class="fa-solid fa-calendar-check"></i><span>डेट समरी</span></button>' +
+                    adminAlertBtn;
             }
             switchDashboardSubView('cards');
 
@@ -4203,6 +4166,8 @@ function triggerGlobalDataReRender() {
                 bottomBar.innerHTML = 
                     '<button class="tab-btn active" id="btn-sub-dist" onclick="switchTab(\'billdist\')"><i class="fa-solid fa-truck-ramp-box"></i><span>बिल वितरण</span></button>';
             }
+            var delCatEl = document.getElementById('billDeliveryCategoryFilter');
+            if (delCatEl && !delCatEl.value) delCatEl.value = "FOR_DIST";
             switchTab('billdist');
 
         } else if (hubName === 'reports') {
@@ -4229,7 +4194,8 @@ function triggerGlobalDataReRender() {
         var btnMap = {
             'cards': 'btn-sub-dash',
             'summarycards': 'btn-sub-sumcards',
-            'datereport': 'btn-sub-datesum'
+            'datereport': 'btn-sub-datesum',
+            'analytics': 'btn-sub-analytics'
         };
         for (var k in btnMap) {
             var b = document.getElementById(btnMap[k]);
@@ -5978,13 +5944,19 @@ function renderNewListTab() {
                     var itemDistRaw = (getRobustKey(item, "DISTRIBUTION STATUS") || item["DISTRIBUTION STATUS"] || item.distStatus || "").toString().toUpperCase().trim();
                     var isDistributed = (itemDistRaw === "DISTRIBUTED");
 
-                    // 2. बिल अपलोड की स्थिति
+                    // 2. बिल अपलोड की स्थिति (PDF Link या IS BILL UPLOAD दोनों की जांच)
                     var billUploadRaw = (getRobustKey(item, "IS BILL UPLOAD") || item["IS BILL UPLOAD"] || item.isBillUpload || "").toString().toUpperCase().trim();
-                    var hasBillUploaded = (billUploadRaw === "YES" || billUploadRaw === "TRUE" || parseTrue(item.isBillUpload) || (item.pdfLink && item.pdfLink.trim() !== ""));
+                    var directPdfLink = (item.pdfLink || getRobustKey(item, "BILL DOWNLOAD LINK") || "").toString().trim();
+                    if (directPdfLink && directPdfLink !== "-" && directPdfLink.toUpperCase() !== "NOT FOUND") {
+                        item.pdfLink = directPdfLink;
+                    } else {
+                        directPdfLink = "";
+                    }
+                    var hasBillUploaded = (billUploadRaw === "YES" || billUploadRaw === "TRUE" || parseTrue(item.isBillUpload) || directPdfLink !== "");
 
                     // 3. वितरण के लिए पात्रता (FOR_BILL DISTRIBUTION)
                     var forDistVal = (getRobustKey(item, "FOR_BILL DISTRIBUTION") || item["FOR_BILL DISTRIBUTION"] || item.forBillDist || "").toString().toUpperCase().trim();
-                    var isForBillDist = (forDistVal === "YES" || forDistVal.includes("YES"));
+                    var isForBillDist = (forDistVal === "YES" || forDistVal.includes("YES") || forDistVal === "TRUE" || forDistVal === "1");
 
                     // 4. टावर कनेक्शन की जांच
                     var consumerTypeVal = (getRobustKey(item, "Consumer Type") || getRobustKey(item, "Consumer Catogary") || item.consumerType || "").toString().toUpperCase().trim();
@@ -6076,16 +6048,30 @@ function renderNewListTab() {
                         );
                     } 
                 }
+
+                // 🚀 FIX: बिल वितरण कंटेनर में कार्ड्स रेंडर करना
+                var billContainer = document.getElementById('billDistributionContainer');
+                if (billContainer) {
+                    if (htmlBuffer.length === 0) {
+                        billContainer.innerHTML = '<div style="text-align:center; padding:25px; color:#475569; font-weight:bold;">📦 वर्तमान फ़िल्टर में कोई बिल उपलब्ध नहीं है।</div>';
+                    } else if (htmlBuffer.length > 60) {
+                        window.cachedFullBillListHtml = htmlBuffer;
+                        var initialBillChunk = htmlBuffer.slice(0, 60).join('');
+                        var loadMoreBillBtn = '<div style="text-align:center; margin:10px 0;"><button onclick="this.parentElement.remove(); document.getElementById(\'billDistributionContainer\').insertAdjacentHTML(\'beforeend\', window.cachedFullBillListHtml.slice(60).join(\'\'));" class="btn" style="background:#b45309; padding:8px 16px; font-size:12px; width:auto; display:inline-block; border-radius:20px;">⬇️ बाकी ' + (htmlBuffer.length - 60) + ' और बिल लोड करें</button></div>';
+                        billContainer.innerHTML = initialBillChunk + loadMoreBillBtn;
+                    } else {
+                        billContainer.innerHTML = htmlBuffer.join('');
+                    }
+                }
+
+                // 🚀 FIX: सही बैज (count-billdist) अपडेट करना
+                var billCountNode = document.getElementById('count-billdist');
+                if (billCountNode) {
+                    billCountNode.innerText = htmlBuffer.length;
+                    billCountNode.className = (htmlBuffer.length === 0) ? "badge-count zero" : "badge-count alert";
+                    billCountNode.setAttribute('data-search-locked', 'false');
+                }
             };
-                        var listCountNode = document.getElementById('count-list');
-            if (listCountNode) {
-                listCountNode.innerText = htmlBuffer.length;
-                listCountNode.className = (htmlBuffer.length === 0) ? "badge-count zero" : "badge-count alert";
-                listCountNode.setAttribute('data-search-locked', 'false');
-            }
-            
-            // universalListSearch('listSearchBar', 'listDataContainer'); 
-            if(typeof updateSummaryStatsRaw === 'function') { updateSummaryStatsRaw(); }
         };
     }
     window.downloadDirectBillPdf = function(event, pdfLink, accNo) {
@@ -9419,30 +9405,38 @@ function exportAllMRSummaryPDF() {
     }
 }
 
-    // ⚡ Single-Pass Ultra-Fast Save Engine (Instant UI Hide & Parallel DB Save)
+    // ⚡ Single-Pass Ultra-Fast Save Engine (Instant DOM Removal + Immediate Local Cache Invalidation)
 function saveToIndexedDB(entryData) {
     if (!db) return alert("डेटाबेस एरर: कृपया ऐप को दोबारा लोड करें!");
     
-    // 🚀 1. UI को बिना किसी डिले के तुरंत रेस्पॉन्स दें (0.01 सेकंड में फॉर्म बंद और कार्ड गायब)
+    // 🚀 1. स्क्रीन पर मौजूद कार्ड को सिर्फ hide नहीं, बल्कि DOM से तुरंत डिलीट (remove) करें
     var allItems = document.querySelectorAll('.list-item');
     allItems.forEach(function(el) {
         if(el.innerHTML.includes(entryData.accountNo)) {
-            el.style.setProperty("display", "none", "important");
+            el.remove();
         }
     });
+
+    // 🚀 मेमोरी कैशे (RAM Cache) में तुरंत इस रिकॉर्ड को DONE मार्क करें
+    if (globalReportsDatabaseCache && Array.isArray(globalReportsDatabaseCache)) {
+        for (var idx = 0; idx < globalReportsDatabaseCache.length; idx++) {
+            if (globalReportsDatabaseCache[idx].accountNo === entryData.accountNo) {
+                globalReportsDatabaseCache[idx].isDone = true;
+                globalReportsDatabaseCache[idx].attendStatus = "ATTEND";
+                globalReportsDatabaseCache[idx]["ATTEND STATUS"] = "ATTEND";
+                if (entryData.formType === "BILL_DIST") {
+                    globalReportsDatabaseCache[idx]["DISTRIBUTION STATUS"] = "DISTRIBUTED";
+                }
+                break;
+            }
+        }
+    }
+    appSearchDatabaseCache = null;
 
     document.getElementById('formView').style.setProperty("display", "none", "important");
     
     var dashView = document.getElementById('appDashboardView');
     if (dashView) dashView.style.setProperty("display", "block", "important");
-
-    if (activeReportType && activeReportType !== "") {
-        var repDetailCont = document.getElementById('reportDetailContainer');
-        if (repDetailCont) repDetailCont.style.setProperty("display", "block", "important");
-    } else {
-        var lastActiveTab = localStorage.getItem("app_current_tab_state_" + loggedInReader) || "summary";
-        if (typeof switchTab === 'function') switchTab(lastActiveTab);
-    }
 
     var mainContainerNode = document.getElementById('mainAppContainer');
     if (mainContainerNode) {
@@ -9450,49 +9444,54 @@ function saveToIndexedDB(entryData) {
         mainContainerNode.style.setProperty("padding-bottom", "140px", "important");
     }
 
-    speakHindiVoice("entry surakshit ho gayi hai");
-    setTimeout(function() {
-        showThinAlert("✅ एंट्री सुरक्षित हो गई है!", true);
-    }, 100);
+    speakHindiVoice("एंट्री सुरक्षित हो गई है");
+    showThinAlert("✅ एंट्री सुरक्षित हो गई है!", true);
 
-    // 🚀 2. बैकग्राउंड में दोनों टेबल्स को एक साथ सिंगल ट्रांजैक्शन में अपडेट करें
+    // 🚀 2. IndexedDB में दोनों टेबल्स को अपडेट करें
     var tx = db.transaction(["saved_entries", "consumers"], "readwrite"); 
-    
-    // saved_entries में सेव
     tx.objectStore("saved_entries").put(entryData);
     
-    // consumers में स्टेटस डन करना
     var consumerStore = tx.objectStore("consumers");
     consumerStore.get(entryData.accountNo).onsuccess = function(ev) {
-            var item = ev.target.result;
-            if(item) {
-                item.isDone = true;
-                if(entryData.formType === "BILL_DIST") {
-                    item["M_BILL_DELIVERD_DATE"] = entryData["M_BILL_DELIVERD_DATE"];
-                    item["M_BILL RECEIVER NAME"] = entryData["M_BILL RECEIVER NAME"];
-                    item["M_CONSUMER MOBILE NUMBER"] = entryData["M_CONSUMER MOBILE NUMBER"];
-                    item["M_BILL RECEIVER IMAGE"] = entryData["M_BILL RECEIVER IMAGE"];
-                    item["M_REMARK"] = entryData["M_REMARK"];
-                } else {
-                    item.attendStatus = "ATTEND";
-                    item["ATTEND STATUS"] = "ATTEND";
-                }
-                consumerStore.put(item);
+        var item = ev.target.result;
+        if(item) {
+            item.isDone = true;
+            if(entryData.formType === "BILL_DIST") {
+                item["M_BILL_DELIVERD_DATE"] = entryData["M_BILL_DELIVERD_DATE"];
+                item["M_BILL RECEIVER NAME"] = entryData["M_BILL RECEIVER NAME"];
+                item["M_CONSUMER MOBILE NUMBER"] = entryData["M_CONSUMER MOBILE NUMBER"];
+                item["M_BILL RECEIVER IMAGE"] = "PHOTO_SYNC_PENDING";
+                item["M_REMARK"] = entryData["M_REMARK"];
+                item["DISTRIBUTION STATUS"] = "DISTRIBUTED";
+            } else {
+                item.attendStatus = "ATTEND";
+                item["ATTEND STATUS"] = "ATTEND";
             }
-        };
+            consumerStore.put(item);
+        }
+    };
     
     tx.oncomplete = function() {
         if(loggedInReader) { 
             localStorage.removeItem("app_current_form_item_" + loggedInReader); 
         }
 
-        // भारी बैकग्राउंड सिंक और रेंडरिंग को यूआई फ्री होने के बाद चलाएं
+        // 🚀 वर्तमान खुली हुई लिस्ट को री-रेंडर करें ताकि पेंडिंग लिस्ट से नाम पूरी तरह साफ़ हो जाए
+        if (activeReportType && activeReportType !== "") {
+            openReportGroupView(activeReportType);
+        } else {
+            var currentTabNode = document.querySelector('.tab-bar .tab-btn.active');
+            var activeTabName = currentTabNode ? currentTabNode.id.replace('btn-tab-', '') : 'list';
+            if (activeTabName === 'list' && typeof renderNewListTab === 'function') renderNewListTab();
+            else if (activeTabName === 'billdist' && typeof renderBillDistributionList === 'function') renderBillDistributionList();
+            else if (typeof updateSummaryStatsRaw === 'function') updateSummaryStatsRaw();
+        }
+
         setTimeout(function() {
             if (typeof triggerSilentBackgroundSync === 'function') triggerSilentBackgroundSync();
             else if (typeof syncOfflineDataToServer === 'function' && navigator.onLine) syncOfflineDataToServer();
-            
             if (typeof checkSyncStatus === 'function') checkSyncStatus();
-        }, 300);
+        }, 200);
     };
 
     tx.onerror = function(err) {
