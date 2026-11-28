@@ -5,7 +5,7 @@
 <script>
   (function() {
     // ⚠️ अपना नया Deployment URL यहाँ पेस्ट करें
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQimfqKDYopolgBM7FB0sWlhHzgcgfW3B1UjBtDBNuwYGTLVuFthMc7qThFUtHAmTh_g/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1QV7fCg0DAp5xTvFp2fuq2yZpvHx8JNHPPgmPwIMrCvpI0ZpHGJtAHAT-1sOaJxge/exec";
 
     function createHandler(successCallback, failureCallback) {
       return new Proxy({}, {
@@ -25,13 +25,13 @@
               return;
             }
 
-            // लॉगिन पेज पर लोडर ऑन करना
+            // बैकग्राउंड सर्च में ग्लोबल लोडर न दिखाएं
             var loader = document.getElementById('loginLoader') || document.getElementById('globalLoader');
-            if(loader) loader.style.display = 'block';
+            if(loader && propKey !== "searchConsumer360Global") loader.style.display = 'block';
 
             // 🚀 Timeout Mechanism (90 सेकंड्स टाइमआउट)
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 90000);
+            const timeoutId = setTimeout(() => controller.abort(), 180000);
 
             // Google Apps Script Deployments के लिए CORS और 302 Redirect सुरक्षित POST कॉल
             fetch(APPS_SCRIPT_URL, {
@@ -1167,12 +1167,7 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
             border-radius: 10px !important;
             animation: streamSlideSmooth 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
         }
-        .splash-footer-box {
-            position: absolute !important;
-            bottom: 22px !important;
-            text-align: center !important;
-            width: 100% !important;
-        }
+        
         .splash-dev-badge {
             background: rgba(2, 12, 35, 0.75) !important;
             border: 1px solid rgba(0, 186, 242, 0.25) !important;
@@ -1197,7 +1192,7 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
             
             <!-- Company Tagline Badge -->
             <div class="splash-company-badge">
-                <i class="fa-solid fa-building-columns"></i> SAI COMPUTERS LTD MAINPURI
+                <i class="fa-solid fa-building-columns"></i> SAI COMPUTERS LTD 
             </div>
             
             <!-- Loading Status Line -->
@@ -1216,7 +1211,7 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
         <div style="width: 100%; text-align: center; margin-bottom: 10px;">
             <div class="splash-dev-badge">
                 <div style="color: #f8fafc; font-size: 12px; font-weight: 800; letter-spacing: 0.4px;">
-                    Developed by: Er. Anurag Shakya
+                    Developed by: Anurag Shakya
                 </div>
                 <div style="color: #38bdf8; font-size: 11px; font-weight: 800; margin-top: 3px;">
                     <i class="fa-solid fa-phone-volume" style="font-size: 10px;"></i> +91 9761414105
@@ -1228,25 +1223,26 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
     <div id="pullToRefreshLoader" class="ptr-loader"><i class="fa-solid fa-arrows-rotate fa-spin"></i> Refreshing Data...</div>
 
     <div id="loginView" class="card" style="display: none;">
-        <!-- ⚡ ग्लोइंग मल्टीकलर लोगो -->
-        <div class="login-logo-container">
-            <div class="login-logo-wrapper" style="background: linear-gradient(135deg, #002970, #00baf2) !important; padding: 8px; box-sizing: border-box;">
-                <img src="https://lh3.googleusercontent.com/d/1do652Y1yo4YXFWj9rVhA678z_bUSgIk0" style="width: 100%; height: 100%; border-radius: 18px; object-fit: contain;" alt="DVVNL Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fa-solid fa-bolt\' style=\'font-size:38px; color:#facc15;\'></i>';">
+        <!-- ⚡ पतला राउंड लोगो फ्रेम -->
+        <div class="login-logo-container" style="margin-bottom: 10px;">
+            <div style="width: 74px; height: 74px; margin: 0 auto; border-radius: 50%; background: #ffffff; border: 1.5px solid #cbd5e1; padding: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0, 41, 112, 0.1);">
+                <img src="https://lh3.googleusercontent.com/d/1do652Y1yo4YXFWj9rVhA678z_bUSgIk0" style="width: 100%; height: 100%; border-radius: 50%; object-fit: contain;" alt="App Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fa-solid fa-bolt\' style=\'font-size:32px; color:#0284c7;\'></i>';">
             </div>
         </div>
 
-        <!-- मुख्य हेडर्स -->
-        <h2 style="background: linear-gradient(90deg, #1e40af, #7c3aed, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 19px; letter-spacing: 0.5px; margin-bottom: 2px;">
-            DvVNL Reading Tool
+        <!-- मुख्य हेडर -->
+        <h2 style="font-family: 'Calibri', 'Segoe UI', 'Roboto', sans-serif; text-transform: none !important; background: linear-gradient(90deg, #002970, #0284c7, #00baf2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 19px; font-weight: 800; letter-spacing: 0.2px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px dashed #cbd5e1;">
+            Billing Reporting Login Page
         </h2>
-        <div class="sub-heading" style="color: #64748b; font-weight: 800; font-size: 11px; letter-spacing: 0.5px; border-bottom: 1.5px dashed #cbd5e1; margin-bottom: 16px; padding-bottom: 8px;">
-            <i class="fa-solid fa-building-columns" style="color: #6366f1; margin-right: 4px;"></i> SAI COMPUTERS LTD MAINPURI
-        </div>
 
-        <!-- 👤 नाम चुनने का कलरफुल कार्ड -->
-        <div class="login-input-card">
-            <label><i class="fa-solid fa-circle-user"></i> मीटर रीडर का नाम चुनें</label>
-            <select id="readerDropdown">
+        <!-- 👤 नाम सर्च व चुनने का कार्ड -->
+        <div class="login-input-card" style="padding: 10px 12px;">
+            <label style="margin-bottom: 6px;"><i class="fa-solid fa-circle-user"></i> अपना नाम चुनें </label>
+            <div style="position: relative; margin-bottom: 8px;">
+                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 11px; pointer-events: none;"></i>
+                <input type="text" id="readerSearchInput" placeholder="नाम खोजें (Search Reader)..." onkeyup="filterLoginReaderDropdown(this.value)" style="width: 100%; height: 32px; padding: 4px 10px 4px 28px !important; font-size: 12px !important; font-weight: 700 !important; color: #0f172a !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; border-radius: 9px !important; box-sizing: border-box;">
+            </div>
+            <select id="readerDropdown" style="background: #ffffff !important; border: 1px solid #cbd5e1 !important; border-radius: 9px !important; padding: 8px 10px !important; font-size: 13px !important;">
                 <option value="">लोड हो रहा है...</option>
             </select>
         </div>
@@ -1257,13 +1253,10 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
             <input type="password" id="loginPin" placeholder="••••••" inputmode="numeric" maxlength="6" style="letter-spacing: 4px;">
         </div>
         
-        <!-- बटन रो: लॉगिन व बायोमेट्रिक -->
-        <div style="display: flex; gap: 10px; margin-top: 14px; position: relative; z-index: 1;">
-            <button class="btn login-btn-primary" style="flex: 2.8; margin-bottom: 0;" onclick="processLogin()">
+        <!-- केवल लॉगिन बटन -->
+        <div style="margin-top: 14px; position: relative; z-index: 1;">
+            <button class="btn login-btn-primary" style="width: 100%; margin-bottom: 0;" onclick="processLogin()">
                 <i class="fa-solid fa-right-to-bracket" style="margin-right: 6px;"></i> लॉगिन करें
-            </button>
-            <button class="btn login-btn-bio" style="flex: 1.2; margin-bottom: 0;" onclick="loginWithBiometrics()" title="Biometric / Fingerprint Login">
-                <i class="fa-solid fa-fingerprint" style="font-size: 20px; color: #ffffff;"></i>
             </button>
         </div>
         
@@ -1374,13 +1367,20 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
         
         <!-- 🔴 APK एरर ट्रैकर (यह केवल एरर आने पर ही दिखेगा) -->
         <div id="apkErrorLogger" style="display:none; margin-top:10px; padding:10px; background:#fef2f2; border:1px solid #fca5a5; border-radius:6px; color:#b91c1c; font-size:11px; font-weight:bold; text-align:left; word-break:break-all; white-space:pre-wrap;"></div>
-        <div style="margin-top: 18px; padding-top: 12px; border-top: 1.5px dashed #cbd5e1; text-align: center; position: relative; z-index: 1;">
-            <div style="display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 12px; border-radius: 20px; margin-bottom: 6px;">
-                <span style="font-size: 11px; font-weight: 900; color: #1e40af;">Developed by: अनुराग शाक्य</span>
-                <span style="font-size: 10px; background: #3b82f6; color: white; padding: 1px 6px; border-radius: 10px; font-weight: 800;">V1.0.28</span>
+        <div style="margin-top: 16px; padding: 12px 14px; border-radius: 15px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid rgba(148, 163, 184, 0.25); text-align: center; position: relative; z-index: 1; box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.35); font-family: 'Calibri', 'Segoe UI', 'Roboto', sans-serif;">
+            <div style="font-size: 12.5px; font-weight: 800; color: #ffffff; letter-spacing: 0.3px; margin-bottom: 4px;">
+                Sai Computers Ltd
             </div>
-            <div style="font-size: 11px; font-weight: 800; color: #059669;">
-                <i class="fa-solid fa-phone-volume"></i> +91 9761414105
+            <div style="font-size: 11px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">
+                Developed by: Anurag Shakya
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                <span style="font-size: 10px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 999px;">
+                    V1.2.0
+                </span>
+                <span style="font-size: 11px; font-weight: 700; color: #4ade80;">
+                    <i class="fa-solid fa-phone" style="font-size: 9.5px; margin-right: 3px;"></i>+91 9761414105
+                </span>
             </div>
         </div>
     </div>
@@ -1407,11 +1407,10 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                 <button id="headerDarkModeBtn" onclick="toggleDarkModeState()" class="header-icon-btn" title="Dark/Light Mode" style="color: #facc15; font-size: 13px; padding: 2px;">
                     <i id="headerThemeIcon" class="fa-solid fa-moon"></i>
                 </button>
-                <button onclick="syncOfflineDataToServer()" class="header-icon-btn" title="Sync Manual Entry to Server" style="color: #10b981; font-size: 14px; padding: 2px; position: relative;">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                <button id="headerCombinedSyncDownloadBtn" onclick="handleHeaderSyncThenDownload()" class="header-icon-btn" title="Sync Offline Entries First, Then Download New Data" style="color: #38bdf8; font-size: 14px; padding: 2px; position: relative;">
+                    <i id="headerCombinedSyncIcon" class="fa-solid fa-arrows-rotate"></i>
                     <span id="headerSyncDotBadge" style="display:none; position:absolute; top:-4px; right:-6px; background:#ef4444; color:#ffffff; font-size:8px; font-weight:900; padding:1px 4px; border-radius:10px; border:1.5px solid #ffffff; line-height:1; min-width:12px; text-align:center;">0</span>
                 </button>
-                <button onclick="forceAppCodeUpdate()" class="header-icon-btn" title="Download New App Update" style="color: #facc15; font-size: 13px; padding: 2px;"><i class="fa-solid fa-cloud-arrow-down"></i></button>
                 <button onclick="logoutSafely()" class="header-icon-btn logout" title="Logout" style="color: #fda4af; font-size: 13px; padding: 2px; margin-left: 0px;"><i class="fa-solid fa-power-off"></i></button>
             </div>
         </div>
@@ -1527,6 +1526,31 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                     <div id="headerOnlineBadge" style="font-size: 9px; font-weight: 800; color: #dc2626; background: #fee2e2; padding: 3px 8px; border-radius: 10px; border: 1px solid #fca5a5; white-space: nowrap; transition: all 0.3s ease;">
                         <i id="headerOnlineDot" class="fa-solid fa-circle" style="color: #ef4444; font-size: 6px; margin-right: 3px;"></i> <span id="headerOnlineText">OLD DATA</span>
                     </div>
+                </div>
+            </div>
+
+            <!-- 🔍 SLIM CONSUMER 360° SEARCH BAR -->
+            <div id="consumer360HomeSearchBox" style="max-width: 440px; margin: 0 auto 12px auto; width: 100%; box-sizing: border-box; position: relative; z-index: 50;">
+                <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-left: 5px solid #00baf2; border-radius: 14px; padding: 6px 8px; box-shadow: 0 4px 12px rgba(0, 41, 112, 0.06);">
+                    <div style="position: relative; display: flex; align-items: center; gap: 6px;">
+                        <span style="font-size: 10.5px; font-weight: 900; color: #002970; padding-left: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;">
+                            <i class="fa-solid fa-magnifying-glass" style="color: #0284c7; font-size: 11px;"></i> 360°
+                        </span>
+                        <div style="position: relative; flex: 1; display: flex; align-items: center;">
+                            <input type="text" id="homeConsumer360Input" 
+                                   placeholder="किसी भी उपभोक्ता को यहाँ खोजें..." 
+                                   onkeyup="searchConsumer360Live(this.value)"
+                                   oninput="searchConsumer360Live(this.value)"
+                                   onchange="searchConsumer360Live(this.value)"
+                                   onpaste="var el = this; setTimeout(function() { searchConsumer360Live(el.value); }, 10);"
+                                   style="width: 100%; height: 32px; padding: 4px 52px 4px 10px; border: 1px solid #e2e8f0; border-radius: 9px; font-size: 11.5px; font-weight: 700; color: #0f172a; background: #f8fafc; box-sizing: border-box;">
+                            <span id="clearC360Btn" onclick="clearConsumer360Search()" style="display: none; position: absolute; right: 30px; color: #64748b; cursor: pointer; font-size: 12px; font-weight: 900; padding: 2px 4px; z-index: 6;" title="Clear">✕</span>
+                            <button type="button" onclick="startVoiceSearch360()" style="position: absolute; right: 4px; width: 24px; height: 24px; border-radius: 7px; border: none; background: #00baf2; color: #ffffff; cursor: pointer; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; z-index: 6;" title="Voice Search">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="consumer360ResultsList" style="display: none; margin-top: 6px; max-height: 250px; overflow-y: auto; border-top: 1px dashed #cbd5e1; padding-top: 6px;"></div>
                 </div>
             </div>
 
@@ -1926,15 +1950,11 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                 <button onclick="generateUniversalPDF('list')" class="export-btn pdf-bg" title="Download PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button>
             </div>
             <h3 style="font-size: 13px; margin: 5px 0 8px 2px; color: #0f172a; font-weight: bold; display: flex; align-items: center; gap: 6px;">📋 कुल आवंटित उपभोक्ता: <span id="count-list" class="badge-count zero">0</span></h3>
-            <div class="compact-filter-row" style="display: flex; gap: 3px;">
-                <select id="listScopeFilter" style="width: 22%; font-weight:900; color:#1e40af; border:1.5px solid #3b82f6; padding:6px 2px; font-size:11px;" onchange="renderNewListTab()">
-                    <option value="MY" selected>👤 My Con</option>
-                    <option value="ALL_CON">🌐 All Con</option>
-                </select>
-                <select id="listDivisionFilter" style="width: 18%; padding:6px 2px; font-size:11px;" onchange="renderNewListTab()"><option value="ALL">Div</option></select>
-                <select id="listLoadGroupFilter" style="width: 18%; font-weight:bold; color:#0284c7; padding:6px 2px; font-size:11px;" onchange="renderNewListTab()"><option value="ALL">Load</option></select>
-                <select id="listStatusFilter" style="width: 18%; font-weight:bold; color:#4f46e5; padding:6px 2px; font-size:11px;" onchange="renderNewListTab()"><option value="ALL">ALL</option><option value="PENDING" selected>PND</option><option value="ATTEND">DONE</option></select>
-                <div style="position: relative; width: 24%; display: flex; align-items: center;">
+            <div class="compact-filter-row" style="display: flex; gap: 4px;">
+                <select id="listDivisionFilter" style="width: 22%; padding:6px 4px; font-size:11px;" onchange="renderNewListTab()"><option value="ALL">Div</option></select>
+                <select id="listLoadGroupFilter" style="width: 20%; font-weight:bold; color:#0284c7; padding:6px 4px; font-size:11px;" onchange="renderNewListTab()"><option value="ALL">Load</option></select>
+                <select id="listStatusFilter" style="width: 22%; font-weight:bold; color:#4f46e5; padding:6px 4px; font-size:11px;" onchange="renderNewListTab()"><option value="ALL">ALL</option><option value="PENDING" selected>PND</option><option value="ATTEND">DONE</option></select>
+                <div style="position: relative; width: 36%; display: flex; align-items: center;">
                     <input type="text" id="listSearchBar" style="width: 100%; padding-right: 35px; font-size:11px;" placeholder="🔍 Search..." onkeyup="universalListSearch('listSearchBar', 'listDataContainer')">
                     <!-- Quick Clear Button -->
                     <span onclick="document.getElementById('listSearchBar').value=''; universalListSearch('listSearchBar', 'listDataContainer');" style="position: absolute; right: 28px; color: #94a3b8; cursor: pointer; font-size: 14px; font-weight: bold; user-select: none; padding: 4px; z-index: 11;" title="Clear Search">✕</span>
@@ -2061,7 +2081,7 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                 
                 <!-- Version Badge -->
                 <span style="display: inline-flex; align-items: center; gap: 4px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 12px; letter-spacing: 0.4px;">
-                    <i class="fa-solid fa-code-branch" style="font-size: 9px;"></i> V1.2.0
+                    <i class="fa-solid fa-code-branch" style="font-size: 9px;"></i> V1.2.2
                 </span>
                 
                 <!-- Developer Name -->
@@ -2219,12 +2239,41 @@ try {
 } catch(manifestErr) {
     console.warn("Manifest Blob bypass in sandbox:", manifestErr);
 }
-var db = null; var loggedInReader = ""; var activeReportType = "";
+var db = null; var loggedInReader = ""; var loggedInUserRole = "READER"; var activeReportType = "";
+
+function isCurrentUserAdmin() {
+    var r = (loggedInUserRole || localStorage.getItem("app_user_role_" + loggedInReader) || "").toString().trim().toUpperCase();
+    var uName = (loggedInReader || "").toString().trim().toUpperCase();
+    return (r === "ADMIN" || uName === "ANURAG SHAKYA" || uName === "ADMIN");
+}
 var currentReportDataList = []; var viewHistoryStack = []; var adminSelectedReaders = [];
 var globalReportConfigs = []; // शीट कॉन्फ़िगरेशन को स्टोर करने के लिए
 
-// ⚡ सुपर-फास्ट रिपोर्ट्स इंजन के लिए ग्लोबल मेमोरी कैशे
+// ⚡ सुपर-फास्ट रिपोर्ट्स इंजन के लिए ग्लोबल मेमोरी कैशे और O(1) इंडेक्स मैप
 var globalReportsDatabaseCache = null;
+var globalAccountLookupMap = {};
+
+function ensureRamCacheLoaded(callback) {
+    if (globalReportsDatabaseCache && globalReportsDatabaseCache.length > 0) {
+        if (callback) callback(globalReportsDatabaseCache);
+        return;
+    }
+    if (!db) {
+        setTimeout(function() { ensureRamCacheLoaded(callback); }, 50);
+        return;
+    }
+    db.transaction("consumers", "readonly").objectStore("consumers").getAll().onsuccess = function(e) {
+        globalReportsDatabaseCache = e.target.result || [];
+        globalAccountLookupMap = {};
+        for (var i = 0; i < globalReportsDatabaseCache.length; i++) {
+            var item = globalReportsDatabaseCache[i];
+            if (item && item.accountNo) {
+                globalAccountLookupMap[item.accountNo.toString().trim()] = item;
+            }
+        }
+        if (callback) callback(globalReportsDatabaseCache);
+    };
+}
 
 // 🔥 CRITICAL FIX: 'isDownloadingMasterData' को यहाँ ग्लोबली डिफाइन किया गया है ताकि ReferenceError न आए
 var isDownloadingMasterData = false; 
@@ -2632,19 +2681,18 @@ function getRobustKey(obj, searchKey) {
         try { var cachedReadersList = localStorage.getItem("app_global_readers_cache_list"); if(cachedReadersList) { populateDropdownHTMLBlock(JSON.parse(cachedReadersList)); } } catch(e) {}
         
         initDatabase(function() {
-            if (typeof google === 'undefined') { document.getElementById('appSplashScreen').style.display = "none"; alert("Google Environment Not Detected."); return; }
-            
-            google.script.run
-            .withFailureHandler(function(err) {
-                document.getElementById('appSplashScreen').style.display = "none";
-                console.error("Server Error:", err);
-                checkUserSessionRetentionState();
-            })
-            .withSuccessHandler(function(list) {
-                if(list && list.length > 0) { localStorage.setItem("app_global_readers_cache_list", JSON.stringify(list)); populateDropdownHTMLBlock(list); }
-                // 🟢 डबल कॉलिंग फ़िक्स: केवल सत्र प्रतिधारण (Session State) जांचें, बाकी सिंक इसके अंदर ऑटोमैटिकली मैनेज्ड है।
-                checkUserSessionRetentionState();
-            }).getReadersList(); 
+            // ⚡ 0-SECOND INSTANT APP LAUNCH (नेटवर्क का इंतज़ार किए बिना तुरंत खुलेगा)
+            checkUserSessionRetentionState();
+
+            if (typeof google !== 'undefined' && navigator.onLine) {
+                google.script.run
+                .withSuccessHandler(function(list) {
+                    if(list && list.length > 0) { 
+                        localStorage.setItem("app_global_readers_cache_list", JSON.stringify(list)); 
+                        populateDropdownHTMLBlock(list); 
+                    }
+                }).getReadersList();
+            }
         });
     };
 
@@ -2688,15 +2736,42 @@ function getRobustKey(obj, searchKey) {
         };
     }
 
+    var allLoginReadersCache = [];
+
     function populateDropdownHTMLBlock(list) {
-        var select = document.getElementById('readerDropdown'); var currentVal = select.value;
+        if (Array.isArray(list) && list.length > 0) {
+            allLoginReadersCache = list.slice();
+        }
+        var select = document.getElementById('readerDropdown');
+        if (!select) return;
+        var currentVal = select.value;
+        var searchBox = document.getElementById('readerSearchInput');
+        var filterTxt = searchBox ? searchBox.value.trim().toLowerCase() : "";
+
         select.innerHTML = '<option value="">-- अपना नाम चुनें --</option>';
-        if (Array.isArray(list)) { list.forEach(function(name) { if(name) select.innerHTML += '<option value="' + name + '">' + toTitleProperCase(name) + '</option>'; }); }
-        if(currentVal) select.value = currentVal;
+        var sourceList = allLoginReadersCache.length > 0 ? allLoginReadersCache : (Array.isArray(list) ? list : []);
+
+        sourceList.forEach(function(name) {
+            if (!name) return;
+            var proper = toTitleProperCase(name);
+            if (!filterTxt || name.toString().toLowerCase().indexOf(filterTxt) !== -1 || proper.toLowerCase().indexOf(filterTxt) !== -1) {
+                select.innerHTML += '<option value="' + name + '">' + proper + '</option>';
+            }
+        });
+
+        if (currentVal && Array.from(select.options).some(function(o) { return o.value === currentVal; })) {
+            select.value = currentVal;
+        } else if (filterTxt && select.options.length === 2) {
+            select.selectedIndex = 1;
+        }
+    }
+
+    function filterLoginReaderDropdown(val) {
+        populateDropdownHTMLBlock(allLoginReadersCache);
     }
 
     function loadAdminFilterFromOfflineDB() {
-        if(loggedInReader.toUpperCase() !== "ANURAG SHAKYA") return;
+        if(!isCurrentUserAdmin()) return;
         if(!db) return;
         var tx = db.transaction("consumers", "readonly");
         var req = tx.objectStore("consumers").getAll();
@@ -2717,6 +2792,9 @@ function getRobustKey(obj, searchKey) {
         var activeSession = localStorage.getItem("mtr_reader_session_lock");
         if(activeSession) {
             loggedInReader = toTitleProperCase(activeSession);
+            cachedCurrentUser = loggedInReader.toUpperCase();
+            var savedRole = localStorage.getItem("app_user_role_" + loggedInReader);
+            loggedInUserRole = (savedRole && savedRole.toString().trim().toUpperCase() === "ADMIN") ? "ADMIN" : "READER";
             var lastUpdate = localStorage.getItem("data_last_updated_" + loggedInReader);
             if(lastUpdate) { 
                 var tsSpan = document.getElementById("lastUpdatedTimeSpan");
@@ -2742,6 +2820,16 @@ function getRobustKey(obj, searchKey) {
             // डिफ़ॉल्ट रूप से 4 मुख्य कार्ड्स दिखाएं जब तक फॉर्म या रिपोर्ट पहले से खुली न हो
             if(savedView !== "formView" && savedView !== "reportDetailContainer") {
                 resetToHubLanding();
+            }
+            if (db && isCurrentUserAdmin()) {
+                try {
+                    db.transaction("consumers", "readonly").objectStore("consumers").getAll().onsuccess = function(ev) {
+                        var existingList = ev.target.result || [];
+                        if (existingList.length > 0) {
+                            buildAdminMultiSelectCheckbox(existingList);
+                        }
+                    };
+                } catch(e) {}
             }
             setTimeout(loadAdminFilterFromOfflineDB, 300);
             
@@ -2811,8 +2899,12 @@ function getRobustKey(obj, searchKey) {
             // 🎯 गिटहब के लिए लचीला रिस्पॉन्स चेकर (अगर res खुद सच है या res.success सच है)
             if(res && (res.success === true || res === true || (res.readerName))) {
                 var readerNameFinal = res.readerName || name;
-                loggedInReader = toTitleProperCase(readerNameFinal); 
+                loggedInReader = toTitleProperCase(readerNameFinal);
+                cachedCurrentUser = loggedInReader.toUpperCase();
+                var roleFromServer = (res.role || res.userRole || localStorage.getItem("app_user_role_" + loggedInReader) || "READER").toString().trim().toUpperCase();
+                loggedInUserRole = (roleFromServer === "ADMIN") ? "ADMIN" : "READER";
                 localStorage.setItem("mtr_reader_session_lock", loggedInReader);
+                localStorage.setItem("app_user_role_" + loggedInReader, loggedInUserRole);
                 launchDashboard(); 
                 triggerSilentBackgroundDataDownload();
             } else { 
@@ -2839,7 +2931,7 @@ function isReaderAllowed(itemReader) {
     var currentUser = getCachedCurrentUser();
     if (!currentUser) return false;
 
-    if (currentUser === "ANURAG SHAKYA") {
+    if (isCurrentUserAdmin()) {
         if (adminSelectedReaders.length === 0) return true;
         return adminSelectedReaders.includes(r);
     }
@@ -3112,7 +3204,7 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
         var fallbackTimer = setTimeout(function() {
             downloadTimedOut = true;
             handleDownloadFailure("Request Timeout");
-        }, 45000);
+        }, 180000);
 
         function handleDownloadFailure(errReason) {
             clearTimeout(fallbackTimer);
@@ -3136,6 +3228,7 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
             }
         }
 
+        // ⚡ सभी मीटर रीडर्स के लिए पूरा 20,000+ हल्का डेटा पैक डाउनलोड होगा (Offline 360° Search के लिए)
         var targetUserParam = "ALL";
         
         google.script.run
@@ -3146,6 +3239,39 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
                 clearTimeout(fallbackTimer);
                 if (downloadTimedOut) return;
 
+                if (bulkData && bulkData.error) {
+                    handleDownloadFailure(bulkData.error);
+                    return;
+                }
+
+                // ⚡ Compact 2D Matrix को तुरंत JSON Objects में Unpack करें
+                if (bulkData && Array.isArray(bulkData.rows) && Array.isArray(bulkData.headers) && (!bulkData.consumers || bulkData.consumers.length === 0)) {
+                    var hdrs = bulkData.headers;
+                    var mRows = bulkData.rows;
+                    var unpackedConsumers = new Array(mRows.length);
+                    
+                    for (var r = 0; r < mRows.length; r++) {
+                        var rowArr = mRows[r];
+                        var obj = {};
+                        for (var c = 0; c < hdrs.length; c++) {
+                            obj[hdrs[c]] = rowArr[c];
+                        }
+                        // Core mapped aliases
+                        obj.accountNo = obj["ACCOUNT NO"] || "";
+                        obj.consumerName = obj["CONSUMER-NAME"] || "";
+                        obj.division = obj["DIVISION"] || "";
+                        obj.lastMmNo = obj["LAST MONTH FINAL MM NO."] || "";
+                        obj.lastPmNo = obj["LAST MONTH FINAL PM NO."] || "";
+                        obj.finalVisitDate = obj["FINAL VISIT_DATE"] || "";
+                        obj.attendStatus = obj["ATTEND STATUS"] || "";
+                        obj.distStatus = obj["DISTRIBUTION STATUS"] || "";
+                        obj.pdfLink = obj["BILL DOWNLOAD LINK"] || "";
+                        obj.isDone = (obj.attendStatus.toUpperCase() === "ATTEND" || obj.attendStatus.toUpperCase() === "DONE" || obj.distStatus.toUpperCase() === "DISTRIBUTED");
+                        unpackedConsumers[r] = obj;
+                    }
+                    bulkData.consumers = unpackedConsumers;
+                }
+
                 if (!bulkData || !bulkData.consumers || bulkData.consumers.length === 0) {
                     handleDownloadFailure("Empty response");
                     return;
@@ -3155,8 +3281,9 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
                     window.downloadFailedFlag = false;
                     if (bulkData && bulkData.consumers && bulkData.consumers.length > 0) {
                     
-                    // 🚀 SPEED BOOST 2: अल्ट्रा-फास्ट बल्क मेमोरी बैचिंग
+                    // 🚀 SPEED BOOST 2: अल्ट्रा-फास्ट बल्क मेमोरी बैचिंग + O(1) Lookup Map
                     globalReportsDatabaseCache = bulkData.consumers;
+                    globalAccountLookupMap = {};
                     appSearchDatabaseCache = null;
 
                     var tx = db.transaction("consumers", "readwrite"); 
@@ -3166,7 +3293,10 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
                     var consumers = bulkData.consumers;
                     var len = consumers.length;
                     for (var i = 0; i < len; i++) {
-                        store.put(consumers[i]);
+                        if (consumers[i] && consumers[i].accountNo) {
+                            globalAccountLookupMap[consumers[i].accountNo] = consumers[i];
+                            store.put(consumers[i]);
+                        }
                     }
 
                     tx.onerror = function() {
@@ -3179,6 +3309,10 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
                                         tx.oncomplete = function() {
                         clearTimeout(fallbackTimer);
                         try {
+                            if (bulkData.userRole) {
+                                loggedInUserRole = bulkData.userRole.toString().trim().toUpperCase();
+                                localStorage.setItem("app_user_role_" + loggedInReader, loggedInUserRole);
+                            }
                             if (bulkData.reportConfigs) {
                                 var parsedConfigs = bulkData.reportConfigs;
                                 if (typeof parsedConfigs === "string") {
@@ -3233,13 +3367,19 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
                             }
                             
                             // 🚀 AppSheet Style Live View Sync
-                                            if (document.getElementById('formView').style.display !== "block") {
-                                                refreshActiveDataViews();
-                                            } else {
-                                                updateSummaryStatsRaw(); 
-                                            }
-                                            
-                                            showThinAlert("⚡ नया डेटा लाइव सिंक हो गया!", true);
+                            if (document.getElementById('formView').style.display !== "block") {
+                                refreshActiveDataViews();
+                            } else {
+                                updateSummaryStatsRaw(); 
+                            }
+                            
+                            // पहले डाउनलोड फ्लैग बंद करें ताकि अलर्ट 3 सेकंड में अपने आप गायब हो जाए
+                            isDownloadingMasterData = false;
+                            showThinAlert("✅ नया डेटा लाइव सिंक हो गया!", true);
+                            setTimeout(function() {
+                                var alertBox = document.getElementById('thinDarkAlert');
+                                if (alertBox) alertBox.style.setProperty("display", "none", "important");
+                            }, 3000);
 
                         } catch(e) {
                             console.error("UI update error:", e);
@@ -3302,7 +3442,7 @@ function executeSafeSyncAndDownloadWorkflow(onComplete) {
         var headerFilterBtn = document.getElementById('headerFilterBtn');
         var headerContainer = document.getElementById('headerReaderCheckboxesContainer');
         
-        var isAdminUser = loggedInReader && (loggedInReader.toUpperCase() === "ANURAG SHAKYA" || loggedInReader.toUpperCase() === "ADMIN");
+        var isAdminUser = isCurrentUserAdmin();
 
         var bottomFilterBox = document.getElementById('bottomCardsFilterBox');
         if (isAdminUser) {
@@ -3833,7 +3973,8 @@ function triggerGlobalDataReRender() {
                     var currentCardColor = colorPalette[colorIdx % colorPalette.length];
                     colorIdx++;
                     
-                    var cardString = '<div class="stat-card" style="background: #ffffff; border-radius: 12px; padding: 12px 8px; text-align: center; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; border-top: 4px solid ' + currentCardColor + '; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 78px; box-sizing: border-box;" onclick="openReportRowDirect(\'' + config.key + '\')"><div class="stat-val" style="color: ' + currentCardColor + '; font-size: 22px; font-weight: 900; line-height: 1;">' + matchedItems.length + '</div><div class="stat-lbl" style="color: #334155; font-size: 10px; font-weight: 800; margin-top: 4px; letter-spacing: 0.2px; line-height: 1.2; white-space: normal !important; text-overflow: clip !important; overflow: visible !important; display: block !important; max-height: none !important; -webkit-line-clamp: unset !important;">' + config.name + '</div></div>';
+                    var displayCardTitle = (config.name && config.name.indexOf("=") === -1) ? config.name : config.key.replace(/_/g, " ").toUpperCase();
+                    var cardString = '<div class="stat-card" style="background: #ffffff; border-radius: 12px; padding: 12px 8px; text-align: center; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; border-top: 4px solid ' + currentCardColor + '; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 78px; box-sizing: border-box;" onclick="openReportRowDirect(\'' + config.key + '\')"><div class="stat-val" style="color: ' + currentCardColor + '; font-size: 22px; font-weight: 900; line-height: 1;">' + matchedItems.length + '</div><div class="stat-lbl" style="color: #334155; font-size: 10px; font-weight: 800; margin-top: 4px; letter-spacing: 0.2px; line-height: 1.2; white-space: normal !important; text-overflow: clip !important; overflow: visible !important; display: block !important; max-height: none !important; -webkit-line-clamp: unset !important;">' + displayCardTitle + '</div></div>';
                     
                     var configKeyClean = config.key.toLowerCase();
                     if (configKeyClean.includes("main") || configKeyClean.includes("mm")) {
@@ -3958,7 +4099,7 @@ function triggerGlobalDataReRender() {
 
                     tableHtmlBuffer.push(
                         '<div onclick="openReportRowDirect(\'' + config.key + '\')" style="background: ' + cardBg + '; border: ' + cardBorder + '; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 5px rgba(0,0,0,0.03); min-height: 54px; box-sizing: border-box;" onmouseover="this.style.borderColor=\'#2563eb\'; this.style.transform=\'translateY(-2px)\'; this.style.boxShadow=\'0 6px 16px rgba(37,99,235,0.12)\';" onmouseout="this.style.borderColor=\'' + (hasPendency ? '#cbd5e1' : '#cbd5e1') + '\'; this.style.transform=\'none\'; this.style.boxShadow=\'0 2px 5px rgba(0,0,0,0.03)\';">' +
-                            '<div style="font-weight: 800; color: ' + textColor + '; font-size: 13px; line-height: 1.45; padding-right: 14px; text-align: left; flex: 1; letter-spacing: 0.2px;">' + config.name + '</div>' +
+                            '<div style="font-weight: 800; color: ' + textColor + '; font-size: 13px; line-height: 1.45; padding-right: 14px; text-align: left; flex: 1; letter-spacing: 0.2px;">' + ((config.name && config.name.indexOf("=") === -1) ? config.name : config.key.replace(/_/g, " ").toUpperCase()) + '</div>' +
                             '<div style="flex-shrink: 0;"><span style="' + countBadgeStyle + ' font-size: 12.5px; font-weight: 900; padding: 4px 12px; border-radius: 20px; min-width: 30px; display: inline-block; text-align: center;">' + watchlistItems.length + '</span></div>' +
                         '</div>'
                     );
@@ -4017,6 +4158,9 @@ function triggerGlobalDataReRender() {
     // 🟢 अल्टीमेट टैब फिक्स: कन्फिग टैब दबाने पर ब्लैंक स्क्रीन की समस्या का 100% परमानेंट इलाज
     function switchTab(tabName) {
         // 🎯 टैब बदलते ही सभी सर्च बॉक्स को खाली करना और सर्च कैशे साफ़ करने का फिक्स
+        if (typeof clearConsumer360Search === 'function') {
+            clearConsumer360Search();
+        }
         var searchInputs = ['listSearchBar', 'billSearchBar', 'visitDataSearchBar', 'reportSearchBar'];
         searchInputs.forEach(function(id) {
             var input = document.getElementById(id);
@@ -4067,6 +4211,9 @@ function triggerGlobalDataReRender() {
 
     // 1. जब ऐप शुरू हो या वापस होम आना हो
     function resetToHubLanding() {
+        if (typeof clearConsumer360Search === 'function') {
+            clearConsumer360Search();
+        }
         currentActiveHub = "";
         viewHistoryStack = [];
         
@@ -4099,9 +4246,14 @@ function triggerGlobalDataReRender() {
             if (sel) sel.style.setProperty("display", "none", "important");
         });
 
-        // बॉटम बार छुपाएं
+        // बॉटम बार छुपाएं और Admin होने पर MR फ़िल्टर दिखाएं
         var bottomBar = document.getElementById('dynamicBottomTabBar');
         if (bottomBar) bottomBar.style.setProperty("display", "none", "important");
+
+        var mrFilterBox = document.getElementById('bottomCardsFilterBox');
+        if (mrFilterBox) {
+            mrFilterBox.style.setProperty("display", isCurrentUserAdmin() ? "block" : "none", "important");
+        }
 
         // मुख्य कंटेनर की पैडिंग सामान्य रखें
         var mainContainer = document.getElementById('mainAppContainer');
@@ -4112,6 +4264,9 @@ function triggerGlobalDataReRender() {
 
     // 2. 4 कार्ड्स में से किसी एक पर क्लिक करने पर संबंधित डेटा व बॉटम सब-टैब्स लोड करना
     function selectHubMode(hubName, isBackNavigation) {
+        if (typeof clearConsumer360Search === 'function') {
+            clearConsumer360Search();
+        }
         if (!isBackNavigation) {
             viewHistoryStack.push({ type: 'hub', hubName: currentActiveHub || 'home' });
             history.pushState({ page: 'hub_' + hubName }, "", window.location.href);
@@ -4134,7 +4289,7 @@ function triggerGlobalDataReRender() {
         var mainContainer = document.getElementById('mainAppContainer');
         if (mainContainer) mainContainer.style.setProperty("padding-bottom", "75px", "important");
 
-        var isAdmin = loggedInReader && (loggedInReader.toUpperCase() === "ANURAG SHAKYA" || loggedInReader.toUpperCase() === "ADMIN");
+        var isAdmin = isCurrentUserAdmin();
 
         if (hubName === 'dashboard') {
             if (titleSpan) titleSpan.innerText = "Dashboard Overview";
@@ -4889,6 +5044,80 @@ function triggerGlobalDataReRender() {
         triggerGlobalDataReRender();
     }
 
+    function handleHeaderSyncThenDownload() {
+        if (!navigator.onLine) {
+            return alert("🚨 सिंक और डाउनलोड के लिए इंटरनेट चालू करें!");
+        }
+        if (isDownloadingMasterData || isSyncingData) {
+            showThinAlert("⏳ सिंक/डाउनलोड पहले से जारी है, कृपया प्रतीक्षा करें...", true);
+            return;
+        }
+
+        var iconEl = document.getElementById('headerCombinedSyncIcon');
+        if (iconEl) iconEl.className = "fa-solid fa-arrows-rotate fa-spin";
+
+        var readerNameProper = toTitleProperCase(loggedInReader || "यूज़र");
+        var hasOfflinePending = false;
+
+        var startDownloadStep = function() {
+            speakHindiVoice(readerNameProper + " जी, नया डेटा डाउनलोड हो रहा है, कृपया प्रतीक्षा करें");
+            triggerSilentBackgroundDataDownload(function() {
+                if (iconEl) iconEl.className = "fa-solid fa-arrows-rotate";
+                if (typeof checkSyncStatus === 'function') checkSyncStatus();
+            }, true);
+        };
+
+        if (!db) {
+            startDownloadStep();
+            return;
+        }
+
+        try {
+            var tx = db.transaction("saved_entries", "readonly");
+            var req = tx.objectStore("saved_entries").getAll();
+            req.onsuccess = function() {
+                var offlineRows = req.result || [];
+                hasOfflinePending = offlineRows.length > 0;
+
+                if (hasOfflinePending) {
+                    isSyncingData = true;
+                    showThinAlert("🔄 पहले " + offlineRows.length + " ऑफलाइन एंट्रीज़ सर्वर पर सिंक हो रही हैं...", false);
+                    speakHindiVoice("पहले ऑफलाइन डेटा सिंक हो रहा है");
+
+                    google.script.run
+                        .withSuccessHandler(function(res) {
+                            isSyncingData = false;
+                            if (res && res.success) {
+                                var delTx = db.transaction("saved_entries", "readwrite");
+                                delTx.objectStore("saved_entries").clear();
+                                delTx.oncomplete = function() {
+                                    if (typeof checkSyncStatus === 'function') checkSyncStatus();
+                                    showThinAlert("✅ ऑफलाइन डेटा सिंक पूरा! अब नया डेटा डाउनलोड हो रहा है...", false);
+                                    startDownloadStep();
+                                };
+                            } else {
+                                if (iconEl) iconEl.className = "fa-solid fa-arrows-rotate";
+                                alert("🚨 ऑफलाइन डेटा सिंक नहीं हो सका। सुरक्षा के लिए नया डेटा डाउनलोड रोका गया है।");
+                            }
+                        })
+                        .withFailureHandler(function(err) {
+                            isSyncingData = false;
+                            if (iconEl) iconEl.className = "fa-solid fa-arrows-rotate";
+                            alert("🚨 सिंक नेटवर्क एरर: " + (err && err.message ? err.message : err.toString()));
+                        })
+                        .uploadOfflineBulkEntries(offlineRows);
+                } else {
+                    startDownloadStep();
+                }
+            };
+            req.onerror = function() {
+                startDownloadStep();
+            };
+        } catch (e) {
+            startDownloadStep();
+        }
+    }
+
     function refreshDataFromServer(isManualClick) {
         if(!navigator.onLine) return customAlert("इंटरनेट चालू करें।");
         if (isDownloadingMasterData) {
@@ -5037,6 +5266,13 @@ function triggerGlobalDataReRender() {
 
     function launchDashboard() {
         viewHistoryStack = [];
+        if (loggedInReader) {
+            cachedCurrentUser = loggedInReader.toString().trim().toUpperCase();
+            var storedRole = localStorage.getItem("app_user_role_" + loggedInReader);
+            if (storedRole) {
+                loggedInUserRole = storedRole.toString().trim().toUpperCase() === "ADMIN" ? "ADMIN" : "READER";
+            }
+        }
         if(loggedInReader) { 
             localStorage.removeItem("app_current_form_item_" + loggedInReader); 
             localStorage.removeItem("app_active_report_type_ctx_" + loggedInReader); 
@@ -5093,7 +5329,7 @@ function triggerGlobalDataReRender() {
         // Sidebar Name Update
         var btnAllMrPdfSummary = document.getElementById('btnAllMrPdfSummary');
         var visitTabBtn = document.getElementById('btn-tab-visitdata');
-        var isAdmin = loggedInReader && (loggedInReader.toUpperCase() === "ANURAG SHAKYA" || loggedInReader.toUpperCase() === "ADMIN");
+        var isAdmin = isCurrentUserAdmin();
 
         if(!isAdmin) { 
             if(btnAllMrPdfSummary) btnAllMrPdfSummary.style.display = "none";
@@ -5163,16 +5399,10 @@ function executeFastCacheSearch(searchKeywords, allData, container, containerId)
     var currentFilterDiv = document.getElementById('listDivisionFilter') ? document.getElementById('listDivisionFilter').value : "ALL";
     var currentFilterStatus = document.getElementById('listStatusFilter') ? document.getElementById('listStatusFilter').value : "PENDING";
 
-    var selectedScope = document.getElementById('listScopeFilter') ? document.getElementById('listScopeFilter').value : "MY";
-    var isConsumerTab = (containerId === 'listDataContainer');
-
     for (var i = 0; i < allData.length; i++) {
         var item = allData[i] || {};
         
-        // Consumer Tab में अगर 'All Con' चुना है तो रीडर रिस्ट्रिक्शन बाईपास होगा
-        if (!(isConsumerTab && selectedScope === "ALL_CON")) {
-            if (!isReaderAllowed(getReaderName(item))) continue;
-        }
+        if (!isReaderAllowed(getReaderName(item))) continue;
 
         // 🎯 फिक्स 1: All Bills रिपोर्ट में सर्च करते समय केवल वही उपभोक्ता दिखेंगे जिनका बिल वास्तव में उपलब्ध है
         if (activeReportType === 'all_bills_report') {
@@ -5294,8 +5524,6 @@ function executeFastCacheSearch(searchKeywords, allData, container, containerId)
                     );
                 } else {
                     // 🎯 नया कार्ड लेआउट: Load Group, A/C No., Contact Update और Direct Entry Button के साथ
-                    var loadGroupVal = getRobustKey(item, "LOAD GROUP (5-10-50)") || item.loadGroup || "";
-                    var loadBadgeHtml = loadGroupVal ? '<span style="font-size:9.5px; font-weight:800; background:#fef3c7; color:#b45309; border:1px solid #fde68a; padding:1px 6px; border-radius:4px;">' + loadGroupVal + '</span>' : '';
                     var telLink = (mob && mob !== "-" && mob.length >= 10) ? '<a href="tel:' + mob + '" onclick="event.stopPropagation();" style="color:#0284c7; text-decoration:none; font-weight:700;"><i class="fa-solid fa-phone" style="font-size:10px;"></i> ' + mob + '</a>' : '<span style="color:#64748b;">' + mob + '</span>';
                     var directEditBtn = '<button onclick="event.stopPropagation(); openForm(\'' + accNo + '\', \'EDIT\')" class="export-btn mini" style="padding: 5px 9px; font-size: 10.5px; background:linear-gradient(135deg, #059669, #10b981); color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:4px; font-weight:800; border-radius:6px; box-shadow:0 2px 4px rgba(16,185,129,0.3);" title="सीधे एंट्री फॉर्म भरें"><i class="fa-solid fa-pen-to-square"></i> Entry</button>';
 
@@ -5306,7 +5534,6 @@ function executeFastCacheSearch(searchKeywords, allData, container, containerId)
                             '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f1f5f9; padding-bottom:5px;">' +
                                 '<span style="background:#0f172a; color:#ffffff; font-size:11.5px; font-weight:900; padding:2px 8px; border-radius:6px; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:4px;"><i class="fa-solid fa-bolt" style="color:#facc15; font-size:10px;"></i> ' + accNo + '</span>' +
                                 '<div style="display:flex; gap:5px; align-items:center;">' +
-                                    loadBadgeHtml +
                                     '<span style="font-size:9.5px; font-weight:800; color:#4338ca; background:#e0e7ff; padding:1px 6px; border-radius:4px;">' + divisionDisplay + '</span>' +
                                     '<div onclick="event.stopPropagation();">' + listInfoBtn + '</div>' +
                                     '<div onclick="event.stopPropagation();">' + directEditBtn + '</div>' +
@@ -5387,7 +5614,7 @@ function updateSearchBadgeCount(containerId, visibleCount, isLocked) {
         // 🔒 अनधिकृत एंट्री रोकने के लिए सख्त सत्यापन
         var itemOwner = (record["VISIT LAST MONTH"] || getReaderName(record) || "").toString().trim().toUpperCase();
         var currentUser = (loggedInReader || "").toString().trim().toUpperCase();
-        var isAdminUser = (currentUser === "ANURAG SHAKYA" || currentUser === "ADMIN");
+        var isAdminUser = isCurrentUserAdmin();
 
         if (!isAdminUser && itemOwner !== currentUser) {
             alert("🚨 अनुमति अस्वीकृत! यह उपभोक्ता " + itemOwner + " के लिए आवंटित है। आप इस पर एंट्री दर्ज नहीं कर सकते।");
@@ -5440,7 +5667,7 @@ function updateSearchBadgeCount(containerId, visibleCount, isLocked) {
         if (dynamicArea) dynamicArea.innerHTML = "";
 
         // ✨ एडमिन के लिए विशेष डायनामिक रिपोर्ट कंडीशन फॉर्म इंजन
-        if (mode === "DYNAMIC_REPORT_EDIT" && loggedInReader.toUpperCase() === "ANURAG SHAKYA" && activeReportType) {
+        if (mode === "DYNAMIC_REPORT_EDIT" && isCurrentUserAdmin() && activeReportType) {
             if (stdReadingBlocks) stdReadingBlocks.style.setProperty("display", "none", "important");
             if (billDistBlocks) billDistBlocks.style.setProperty("display", "none", "important");
             if (adminContainer) adminContainer.style.setProperty("display", "block", "important");
@@ -5669,16 +5896,12 @@ function renderNewListTab() {
                     }
                 }
                             
-                // 🚀 MR LOGIN & "ALL CON" SCOPE DRIVER
+                // 🚀 MR LOGIN AUTHORIZATION DRIVER
                 var currentItemReader = (getReaderName(item) || "").toString().trim().toUpperCase();
                 var currentLoggedInUser = (loggedInReader || "").toString().trim().toUpperCase();
-                var selectedScope = document.getElementById('listScopeFilter') ? document.getElementById('listScopeFilter').value : "MY";
                 
                 var isUserAuthorized = false;
-                if (selectedScope === "ALL_CON") {
-                    // All Con चुनने पर किसी भी मीटर रीडर का उपभोक्ता दिखेगा
-                    isUserAuthorized = true;
-                } else if (currentLoggedInUser === "ANURAG SHAKYA" || currentLoggedInUser === "ADMIN") {
+                if (currentLoggedInUser === "ANURAG SHAKYA" || currentLoggedInUser === "ADMIN") {
                     isUserAuthorized = isReaderAllowed(currentItemReader); 
                 } else {
                     isUserAuthorized = (currentItemReader === currentLoggedInUser && currentLoggedInUser !== "");
@@ -5697,8 +5920,6 @@ function renderNewListTab() {
                     var directEditBtn = '<button onclick="event.stopPropagation(); openForm(\'' + item.accountNo + '\', \'EDIT\')" class="export-btn mini" style="padding: 5px 9px; font-size: 10.5px; background:linear-gradient(135deg, #059669, #10b981); color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:4px; font-weight:800; border-radius:6px; box-shadow:0 2px 4px rgba(16,185,129,0.3);" title="सीधे एंट्री फॉर्म भरें"><i class="fa-solid fa-pen-to-square"></i> Entry</button>';
                     
                     var qvAcc = item.accountNo;
-                    var loadGroupVal = getRobustKey(item, "LOAD GROUP (5-10-50)") || item.loadGroup || "";
-                    var loadBadgeHtml = loadGroupVal ? '<span style="font-size:9.5px; font-weight:800; background:#fef3c7; color:#b45309; border:1px solid #fde68a; padding:1px 6px; border-radius:4px;">' + loadGroupVal + '</span>' : '';
                     var telLink = (currentConsumerMobile && currentConsumerMobile !== "-" && currentConsumerMobile.length >= 10) ? '<a href="tel:' + currentConsumerMobile + '" onclick="event.stopPropagation();" style="color:#0284c7; text-decoration:none; font-weight:700;"><i class="fa-solid fa-phone" style="font-size:10px;"></i> ' + currentConsumerMobile + '</a>' : '<span style="color:#64748b;">' + currentConsumerMobile + '</span>';
 
                     htmlBuffer.push(
@@ -5708,7 +5929,6 @@ function renderNewListTab() {
                             '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f1f5f9; padding-bottom:5px;">' +
                                 '<span style="background:#0f172a; color:#ffffff; font-size:11.5px; font-weight:900; padding:2px 8px; border-radius:6px; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:4px;"><i class="fa-solid fa-bolt" style="color:#facc15; font-size:10px;"></i> ' + item.accountNo + '</span>' +
                                 '<div style="display:flex; gap:5px; align-items:center;">' +
-                                    loadBadgeHtml +
                                     '<span style="font-size:9.5px; font-weight:800; color:#4338ca; background:#e0e7ff; padding:1px 6px; border-radius:4px;">' + currentDivisionDisplay + '</span>' +
                                     '<div onclick="event.stopPropagation();">' + listInfoBtn + '</div>' +
                                     '<div onclick="event.stopPropagation();">' + directEditBtn + '</div>' +
@@ -6444,10 +6664,8 @@ async function downloadSelectedMergedPDF() {
                        '<button onclick="exportSingleConsumerPDF(event, \'' + accNo + '\', \'' + mode + '\')" class="export-btn mini pdf-bg"><i class="fa-solid fa-file-pdf"></i></button></div>';
         gridHtml += '<div class="detail-view-grid">';
         
-        var currentUserLower = (loggedInReader || "").toString().trim().toUpperCase();
-
-        // 👑 नियम 1: एडमिन (ANURAG SHAKYA / ADMIN) लॉगिन होने पर सभी विस्तृत मोड खुलेंगे
-        if (currentUserLower === "ANURAG SHAKYA" || currentUserLower === "ADMIN") {
+        // 👑 नियम 1: शीट के Role कॉलम में ADMIN होने पर सभी विस्तृत मोड खुलेंगे
+        if (isCurrentUserAdmin()) {
             if (mode === 'FULL') {
                 gridHtml += '<div class="grp-title" style="grid-column: 1 / -1;">All Consumer Details (Complete Row Keys)</div>';
                 
@@ -6583,9 +6801,9 @@ async function downloadSelectedMergedPDF() {
 }
 
     function exportSingleConsumerExcel(event, accNo, mode) {
-    event.stopPropagation();
-    db.transaction("consumers", "readonly").objectStore("consumers").get(accNo).onsuccess = function(e) {
-        var r = e.target.result; if(!r) return;
+    if (event) event.stopPropagation();
+    var generateSingleExcelFromRecord = function(r) {
+        if(!r) return alert("Upbhokta ka data nahi mila!");
         var reqCols = [];
         var finalRow = [];
         
@@ -6670,7 +6888,21 @@ async function downloadSelectedMergedPDF() {
         ];
 
         if(mode === 'FULL') {
-            ALL_SHEET_COLS.forEach(function(colName) {
+            var LIGHT_360_COLS = [
+                "DIVISION", "SUB DIVISION NAME", "ACCOUNT NO", "CONSUMER-NAME", "ADDRESS", 
+                "Master Mobile Number", "LOAD IN KW", "LOAD GROUP (5-10-50)", "Consumer Catogary",
+                "LOAD TYPE (H-L-T)", "VISIT LAST MONTH", "MR MOBILE NO.",
+                "LAST MONTH FINAL MM NO.", "LAST MONTH FINAL MM MAKE", "FINAL VISIT_DATE",
+                "EXCEPTION TYPE (MAIN METER)", "FINAL_MAIN_METER_SITE_REMARK", "REMARK",
+                "IS MRI AVAILABLE (MAIN METER)", "IS LOAD SURVAY AVAILBLE (MAIN Mtr)",
+                "LAST MONTH FINAL PM NO.", "LAST MONTH FINAL PM MAKE", "EXCEPTION TYPE (POLE METER)",
+                "FINAL_POLE_METER_SITE_REMARK", "IS MRI AVAILABLE (POLE METER)", "IS LOAD SURVAY AVAILBLE (Pole Mtr)",
+                "ATTEND STATUS", "ATTEND STATUS (POLE)", "FOR_BILL DISTRIBUTION", 
+                "IS BILL UPLOAD", "BILL UPLOAD DATE", "DISTRIBUTION STATUS",
+                "MANUAL KWH", "MANUAL KVAH", "MANUAL KW", "MANUAL KVA",
+                "MRI KWH", "MRI KVAH", "MRI MD KW", "MRI MD KVA"
+            ];
+            LIGHT_360_COLS.forEach(function(colName) {
                 var val = getRobustKey(r, colName);
                 reqCols.push(colName);
                 finalRow.push(val !== undefined && val !== null && val.toString().trim() !== "" ? val.toString() : "-");
@@ -6725,107 +6957,187 @@ async function downloadSelectedMergedPDF() {
             link.click();
         }
     };
+
+    var cleanAcc = (accNo || "").toString().trim();
+    if (globalAccountLookupMap && globalAccountLookupMap[cleanAcc]) {
+        generateSingleExcelFromRecord(globalAccountLookupMap[cleanAcc]);
+    } else if (db) {
+        db.transaction("consumers", "readonly").objectStore("consumers").get(cleanAcc).onsuccess = function(e) {
+            generateSingleExcelFromRecord(e.target.result);
+        };
+    }
 }
 
     function exportSingleConsumerPDF(event, accNo, mode) {
     if (event) event.stopPropagation();
-    if (!db) return alert("Database taiyar nahi hai!");
 
-    db.transaction("consumers", "readonly").objectStore("consumers").get(accNo).onsuccess = function(e) {
-        var record = e.target.result; 
+    var generateSinglePdfFromRecord = function(record) {
         if (!record) return alert("Upbhokta ka data nahi mila!");
+
+        var toProperCasePdf = function(str) {
+            if (!str || str === "-") return "-";
+            return str.toString().trim().toLowerCase().replace(/(^|[\s\/\-,(])([a-z])/g, function(_, sep, ch) {
+                return sep + ch.toUpperCase();
+            });
+        };
+
+        var getV = function(col) {
+            var v = getRobustKey(record, col);
+            if (v === undefined || v === null || v.toString().trim() === "") return "-";
+            return toProperCasePdf(v.toString());
+        };
+
+        var mrName = toProperCasePdf(getReaderName(record) || "-");
+        var rawMrMob = getRobustKey(record, "MR MOBILE NO.") || getRobustKey(record, "MR MOBILE NO") || "-";
+        var mrMobile = toProperCasePdf(rawMrMob.toString());
+        var rawConsName = getRobustKey(record, "CONSUMER-NAME") || record.consumerName || "-";
+        var consumerName = toProperCasePdf(rawConsName);
+
+        // 📄 A4 PORTRAIT PERFECT LAYOUT (595pt x 842pt)
+        var doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+        var pageWidth = doc.internal.pageSize.width;   // 595 pt
+        var pageHeight = doc.internal.pageSize.height; // 842 pt
+        var marginX = 28;
+        var usableW = pageWidth - (marginX * 2);       // 539 pt
+
+        // 🌟 TOP PROFESSIONAL BANNER HEADING (ऊपर MR Name हटाया गया)
+        doc.setFillColor(15, 23, 42);
+        doc.roundedRect(marginX, 24, usableW, 44, 6, 6, 'F');
         
-        var mrName = (getReaderName(record) || "N/A").trim();
-        var consumerName = (getRobustKey(record, "CONSUMER-NAME") || record.consumerName || "").trim();
-
-        // 🎯 Column Name clean Proper Case engine (No Underscores)
-        var reqCols = [
-            "DIVISION", "ACCOUNT NO", "CONSUMER-NAME", "ADDRESS", "LOAD IN KW", 
-            "LOAD GROUP (5-10-50)", "FINAL VISIT DATE", "LAST MONTH FINAL MM NO.", 
-            "LAST MONTH FINAL MM MAKE", "EXCEPTION TYPE (MAIN METER)", 
-            "FINAL_MAIN_METER_SITE_REMARK", "REMARK", "FINAL_POLE_METER_SITE_REMARK", 
-            "IS MRI AVAILABLE (MAIN METER)", "LAST MONTH FINAL PM NO.", 
-            "LAST MONTH FINAL PM MAKE", "EXCEPTION TYPE (POLE METER)", "IS MRI AVAILABLE (POLE METER)", "MR NAME"
-        ];
-
-        var rows = reqCols.map(function(k) {
-            var val = (k === "MR NAME") ? mrName : getRobustKey(record, k);
-            var cleanKey = k.replace(/[_\-]+/g, " ").replace(/\s+/g, " ").trim();
-            var titleKey = cleanKey.toLowerCase().replace(/\b[a-z]/g, function(l) { return l.toUpperCase(); });
-            return [titleKey, (val !== undefined && val !== null && val.toString().trim() !== "") ? val.toString().trim() : "-"];
-        });
-        
-        var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
-        var pageWidth = doc.internal.pageSize.width;
-        var pageHeight = doc.internal.pageSize.height;
-
-        // 🌟 Sleek Header
-        doc.setFontSize(13); 
-        doc.setTextColor(30, 58, 138); 
         doc.setFont("Helvetica", "bold");
-        doc.text("Consumer Detail Report", 30, 28);
-        
-        doc.setFontSize(9.5); 
-        doc.setTextColor(22, 163, 74); 
-        doc.text("MR Name: " + mrName, pageWidth - 30, 28, { align: 'right' });
+        doc.setFontSize(14);
+        doc.setTextColor(255, 255, 255);
+        doc.text("CONSUMER 360° PROFILE & SITE REPORT", pageWidth / 2, 43, { align: 'center' });
 
-        doc.setFontSize(8); 
-        doc.setTextColor(71, 85, 105); 
         doc.setFont("Helvetica", "normal");
-        doc.text("Account No: " + accNo + (consumerName ? " (" + consumerName + ")" : "") + "   |   Date: " + getPrintableDateTime(), 30, 42);
-        
-        // 📊 Compact Grid (Chhota font aur neat cell padding)
+        doc.setFontSize(8.5);
+        doc.setTextColor(147, 197, 253);
+        doc.text("Generated On: " + getPrintableDateTime(), pageWidth / 2, 58, { align: 'center' });
+
+        var curY = 80;
+
+        // 🔹 SECTION 1: CONSUMER DETAILS
         doc.autoTable({
-            head: [["Column Description", "Consumer Data Value"]],
-            body: rows,
-            startY: 50,
+            head: [
+                [{ content: "1. CONSUMER DETAILS", colSpan: 4, styles: { halign: 'left', fillColor: [30, 64, 175], textColor: [255, 255, 255], fontSize: 9.5, fontStyle: 'bold' } }]
+            ],
+            body: [
+                ["Account No.", accNo, "Division", getV("DIVISION")],
+                ["Consumer Name", consumerName, "Sub Division", getV("SUB DIVISION NAME")],
+                ["Mobile Number", getV("Master Mobile Number"), "Tariff Category", getV("Consumer Catogary")],
+                ["Sanctioned Load", getV("LOAD IN KW") + " KW", "Load Group / Type", getV("LOAD GROUP (5-10-50)") + " (" + getV("LOAD TYPE (H-L-T)") + ")"],
+                ["Address", { content: getV("ADDRESS"), colSpan: 3 }]
+            ],
+            startY: curY,
             theme: 'grid',
-            margin: { left: 30, right: 30, bottom: 24 },
-            styles: { 
-                fontSize: 6.8, 
-                cellPadding: 2.2, 
-                overflow: 'linebreak', 
-                textColor: [15, 23, 42],
-                lineColor: [226, 232, 240],
-                lineWidth: 0.4
-            },
-            headStyles: { 
-                fillColor: [30, 58, 138], 
-                textColor: [255, 255, 255], 
-                fontSize: 7.2, 
-                fontStyle: 'bold', 
-                cellPadding: 3.5 
-            },
-            alternateRowStyles: { 
-                fillColor: [248, 250, 252] 
-            },
-            columnStyles: { 
-                0: { cellWidth: 180, fontStyle: 'bold', textColor: [30, 41, 59] },
-                1: { cellWidth: 'auto' }
+            margin: { left: marginX, right: marginX },
+            styles: { fontSize: 8.5, cellPadding: 5, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.5, valign: 'middle' },
+            columnStyles: {
+                0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 95, textColor: [30, 58, 138] },
+                1: { cellWidth: 174.5, fontStyle: 'bold' },
+                2: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 95, textColor: [30, 58, 138] },
+                3: { cellWidth: 174.5 }
+            }
+        });
+
+        curY = doc.lastAutoTable.finalY + 14;
+
+        var mainMfVal = getV("MAIN METER MF") !== "-" ? getV("MAIN METER MF") : getV("MAIN_MTR_MF");
+        var poleMfVal = getV("POLE METER MF (SAI PORTAL)") !== "-" ? getV("POLE METER MF (SAI PORTAL)") : (getV("POLE METER MF (INVENTIVE PORTAL)") !== "-" ? getV("POLE METER MF (INVENTIVE PORTAL)") : getV("POLE_MTR_MF"));
+        var cleanVisitDate = getV("FINAL VISIT_DATE").replace(/\s*00:00:00$/, "").trim() || "-";
+
+        // 🔹 SECTION 2: SITE STATUS (MAIN METER vs POLE METER SIDE-BY-SIDE)
+        doc.autoTable({
+            head: [
+                [{ content: "2. SITE STATUS (MAIN METER vs POLE METER)", colSpan: 3, styles: { halign: 'left', fillColor: [13, 148, 136], textColor: [255, 255, 255], fontSize: 9.5, fontStyle: 'bold' } }],
+                ["Parameter", "Main Meter Status", "Pole Meter Status"]
+            ],
+            body: [
+                ["Meter Number", getV("LAST MONTH FINAL MM NO."), getV("LAST MONTH FINAL PM NO.")],
+                ["Meter Make", getV("LAST MONTH FINAL MM MAKE"), getV("LAST MONTH FINAL PM MAKE")],
+                ["MF (Multiplying Factor)", mainMfVal, poleMfVal],
+                ["Attend Status", getV("ATTEND STATUS"), getV("ATTEND STATUS (POLE)")],
+                ["Site Remark", getV("FINAL_MAIN_METER_SITE_REMARK"), getV("FINAL_POLE_METER_SITE_REMARK")],
+                ["Exception Type", getV("EXCEPTION TYPE (MAIN METER)"), getV("EXCEPTION TYPE (POLE METER)")],
+                ["MRI Available", getV("IS MRI AVAILABLE (MAIN METER)"), getV("IS MRI AVAILABLE (POLE METER)")],
+                ["Load Survey Avail.", getV("IS LOAD SURVAY AVAILBLE (MAIN Mtr)"), getV("IS LOAD SURVAY AVAILBLE (Pole Mtr)")],
+                ["Visit Date", { content: toProperCasePdf(cleanVisitDate) + "   |   General Remark: " + getV("REMARK"), colSpan: 2 }]
+            ],
+            startY: curY,
+            theme: 'grid',
+            margin: { left: marginX, right: marginX },
+            styles: { fontSize: 8.5, cellPadding: 4.5, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.5, valign: 'middle' },
+            headStyles: { fillColor: [240, 253, 250], textColor: [15, 118, 110], fontStyle: 'bold', fontSize: 8.5 },
+            columnStyles: {
+                0: { fontStyle: 'bold', fillColor: [248, 250, 252], cellWidth: 125, textColor: [51, 65, 85] },
+                1: { cellWidth: 207, fontStyle: 'bold' },
+                2: { cellWidth: 207, fontStyle: 'bold' }
+            }
+        });
+
+        curY = doc.lastAutoTable.finalY + 12;
+
+        // 🔹 SECTION 3: BILLING & READINGS SUMMARY
+        doc.autoTable({
+            head: [
+                [{ content: "3. BILLING, DISTRIBUTION & READING DETAILS", colSpan: 4, styles: { halign: 'left', fillColor: [217, 119, 6], textColor: [255, 255, 255], fontSize: 9.5, fontStyle: 'bold' } }]
+            ],
+            body: [
+                ["For Bill Distribution", getV("FOR_BILL DISTRIBUTION"), "Is Bill Uploaded", getV("IS BILL UPLOAD")],
+                ["Bill Upload Date", getV("BILL UPLOAD DATE"), "Distribution Status", getV("DISTRIBUTION STATUS")],
+                ["Manual Reading", "KWH: " + getV("MANUAL KWH") + " | KVAH: " + getV("MANUAL KVAH"), "Manual MD", "KW: " + getV("MANUAL KW") + " | KVA: " + getV("MANUAL KVA")],
+                ["MRI Reading", "KWH: " + getV("MRI KWH") + " | KVAH: " + getV("MRI KVAH"), "MRI MD", "KW: " + getV("MRI MD KW") + " | KVA: " + getV("MRI MD KVA")]
+            ],
+            startY: curY,
+            theme: 'grid',
+            margin: { left: marginX, right: marginX },
+            styles: { fontSize: 8.5, cellPadding: 4.5, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.5, valign: 'middle' },
+            columnStyles: {
+                0: { fontStyle: 'bold', fillColor: [255, 251, 235], cellWidth: 115, textColor: [146, 64, 14] },
+                1: { cellWidth: 154.5 },
+                2: { fontStyle: 'bold', fillColor: [255, 251, 235], cellWidth: 115, textColor: [146, 64, 14] },
+                3: { cellWidth: 154.5 }
+            }
+        });
+
+        curY = doc.lastAutoTable.finalY + 12;
+
+        // 🔹 SECTION 4: METER READER (MR) DETAILS (सबसे नीचे)
+        doc.autoTable({
+            head: [
+                [{ content: "4. METER READER (MR) DETAILS", colSpan: 4, styles: { halign: 'left', fillColor: [51, 65, 85], textColor: [255, 255, 255], fontSize: 9.5, fontStyle: 'bold' } }]
+            ],
+            body: [
+                ["Meter Reader Name", mrName, "MR Mobile Number", mrMobile]
+            ],
+            startY: curY,
+            theme: 'grid',
+            margin: { left: marginX, right: marginX },
+            styles: { fontSize: 8.5, cellPadding: 5, textColor: [15, 23, 42], lineColor: [203, 213, 225], lineWidth: 0.5, valign: 'middle' },
+            columnStyles: {
+                0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 120, textColor: [30, 41, 59] },
+                1: { cellWidth: 149.5, fontStyle: 'bold', textColor: [30, 64, 175] },
+                2: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 120, textColor: [30, 41, 59] },
+                3: { cellWidth: 149.5, fontStyle: 'bold', textColor: [22, 163, 74] }
             }
         });
         
-        // 👑 Ekdum Patli (Thin Line & Sleek) Branding Footer
+        // 📄 Page Number Footer Only
         var pageCount = doc.internal.getNumberOfPages();
         for (var i = 1; i <= pageCount; i++) { 
             doc.setPage(i); 
-            
-            // Thin separator line
-            doc.setDrawColor(226, 232, 240);
-            doc.setLineWidth(0.5);
-            doc.line(30, pageHeight - 16, pageWidth - 30, pageHeight - 16);
-            
-            doc.setFontSize(6.8); 
+            doc.setFontSize(7.5); 
             doc.setTextColor(100, 116, 139); 
             doc.setFont("Helvetica", "normal");
-            doc.text("Report Prepared By: DvVNL Reading Tool | Er. Anurag Shakya | Mo: 9761414105", 30, pageHeight - 7);
-            doc.text("Page " + i + " of " + pageCount, pageWidth - 30, pageHeight - 7, { align: 'right' });
+            doc.text("Page " + i + " of " + pageCount, pageWidth - marginX, pageHeight - 10, { align: 'right' });
         }
         
-        // 🎯 Clean File Name (Bina kisi underscore ya symbol ke)
-        var safeAccNo = accNo.replace(/[^a-zA-Z0-9]/g, "");
-        var dateFormatted = getFormattedDateTimeForFile().replace(/_/g, "-");
-        var filename = "Consumer Detail " + safeAccNo + " (" + dateFormatted + ").pdf";
+        // 🎯 File Name: Account ID + Consumer Name + Date & Time
+        var safeAccNo = (accNo || "").toString().replace(/[^a-zA-Z0-9]/g, "").trim();
+        var safeConsumerName = (consumerName || "").toString().replace(/[^a-zA-Z0-9 ]/g, "").trim().replace(/\s+/g, "_");
+        if (!safeConsumerName || safeConsumerName === "-") safeConsumerName = "Consumer";
+        var dateTimeStamp = getFormattedDateTimeForFile();
+        var filename = (safeAccNo ? safeAccNo + "_" : "") + safeConsumerName + "_" + dateTimeStamp + ".pdf";
 
         if (typeof AndroidBridge !== "undefined" && AndroidBridge.processBase64Download) {
             var rawBase64 = doc.output('arraybuffer');
@@ -6855,6 +7167,17 @@ async function downloadSelectedMergedPDF() {
             showThinAlert("🎉 PDF download safal!", true);
         }
     };
+
+    var cleanAcc = (accNo || "").toString().trim();
+    if (globalAccountLookupMap && globalAccountLookupMap[cleanAcc]) {
+        generateSinglePdfFromRecord(globalAccountLookupMap[cleanAcc]);
+    } else if (db) {
+        db.transaction("consumers", "readonly").objectStore("consumers").get(cleanAcc).onsuccess = function(e) {
+            generateSinglePdfFromRecord(e.target.result);
+        };
+    } else {
+        alert("Database taiyar nahi hai!");
+    }
 }
 
     function toggleReportSidebar(forceOpen) {
@@ -7185,13 +7508,10 @@ function openReportGroupView(reportType) {
 
     document.getElementById('reportResultTitle').style.display = "block"; 
     
-    var cTx = db.transaction("consumers", "readonly");
-    var req = cTx.objectStore("consumers").getAll();
     currentReportDataList = []; 
     var uniqueRemarksSet = new Set();
 
-    req.onsuccess = function(ev) {
-        var allConsumers = ev.target.result || [];
+    ensureRamCacheLoaded(function(allConsumers) {
         var activeCfg = (typeof globalReportConfigs !== 'undefined' && Array.isArray(globalReportConfigs)) 
                         ? globalReportConfigs.find(function(c) { return c.key === reportType; }) 
                         : null;
@@ -7225,10 +7545,8 @@ function openReportGroupView(reportType) {
                 }
             }
         }
-    };
     
-    cTx.oncomplete = function() {
-        // ऊपर हेडर बार वाले रिमार्क ड्रॉपडाउन में ऑप्शन्स लोड करना
+    // ऊपर हेडर बार वाले रिमार्क ड्रॉपडाउन में ऑप्शन्स लोड करना
         var topRemarkDropdown = document.getElementById('reportMainRemarkFilter');
         if (topRemarkDropdown) {
             topRemarkDropdown.innerHTML = '<option value="ALL">Remark: All</option>';
@@ -7239,11 +7557,9 @@ function openReportGroupView(reportType) {
             topRemarkDropdown.style.setProperty("display", "inline-block", "important");
         }
 
-        // 🎯 नया: Visit Date ड्रॉपडाउन में dates भरें
         populateVisitDateDropdown();
-
         loadOfflineReportFiltered("ALL");
-    };
+    });
 }
 
     function applyRemarkGroupFilter() { 
@@ -7500,7 +7816,16 @@ function applyVisitDateFilter() {
     }
 
     if (repCont) {
-        repCont.innerHTML = finalCount === 0 ? '<div style="text-align:center; padding:15px; font-weight:bold; color:#ef4444;">कोई डेटा नहीं मिला।</div>' : htmlArr.join('');
+        if (finalCount === 0) {
+            repCont.innerHTML = '<div style="text-align:center; padding:15px; font-weight:bold; color:#ef4444;">कोई डेटा नहीं मिला।</div>';
+        } else if (finalCount > 60) {
+            window.cachedActiveReportHtml = htmlArr;
+            var firstBatch = htmlArr.slice(0, 60).join('');
+            var moreBtn = '<div style="text-align:center; padding:12px;"><button onclick="this.parentElement.remove(); document.getElementById(\'reportListContainer\').insertAdjacentHTML(\'beforeend\', window.cachedActiveReportHtml.slice(60).join(\'\'));" class="btn" style="background:#1e40af; padding:8px 18px; font-size:12px; width:auto; display:inline-block; border-radius:20px;">⚡ बाकी ' + (finalCount - 60) + ' उपभोक्ता देखें</button></div>';
+            repCont.innerHTML = firstBatch + moreBtn;
+        } else {
+            repCont.innerHTML = htmlArr.join('');
+        }
         repCont.scrollTop = 0;
     }
 }
@@ -7706,7 +8031,7 @@ function applyVisitDateFilter() {
         tx.objectStore("consumers").getAll().onsuccess = function(e) { 
             var allRecords = e.target.result || [];
             var currentLoggedInUser = (loggedInReader || "").toString().trim().toUpperCase();
-            var isAdmin = (currentLoggedInUser === "ANURAG SHAKYA" || currentLoggedInUser === "ADMIN");
+            var isAdmin = isCurrentUserAdmin();
 
             var selectedDiv = document.getElementById('listDivisionFilter') ? document.getElementById('listDivisionFilter').value : "ALL";
             var selectedLoad = document.getElementById('listLoadGroupFilter') ? document.getElementById('listLoadGroupFilter').value : "ALL";
@@ -8012,8 +8337,7 @@ function applyVisitDateFilter() {
             var itemReader = (getReaderName(item) || "").toString().trim().toUpperCase();
             
             if (!isAdmin) {
-                var selectedScope = document.getElementById('listScopeFilter') ? document.getElementById('listScopeFilter').value : "MY";
-                if (selectedScope !== "ALL_CON" && itemReader !== currentLoggedInUser) return false;
+                if (itemReader !== currentLoggedInUser) return false;
             } else {
                 if (!isReaderAllowed(itemReader)) return false;
             }
@@ -8798,8 +9122,7 @@ function applyVisitDateFilter() {
 
         if (Array.isArray(globalReportConfigs)) {
             globalReportConfigs.forEach(function(config) {
-                var userRole = loggedInReader.toUpperCase();
-                if (config.target === "ADMIN" && userRole !== "ANURAG SHAKYA") return;
+                if (config.target === "ADMIN" && !isCurrentUserAdmin()) return;
                 if (config.reportGroup && config.reportGroup.trim().toUpperCase() === "TOP_CARD") {
                     var matchedItems = filteredData.filter(function(item) {
                         if (item.isDone === true || item.isDone === "true") return false;
@@ -8814,10 +9137,7 @@ function applyVisitDateFilter() {
         dynamicCards.push({ label: "OFFLINE SAVED", val: (document.getElementById('st-local-saved') ? parseInt(document.getElementById('st-local-saved').innerText) || 0 : 0), color: [4, 120, 87], bg: [240, 253, 244] });
 
         var startX = 40; var startY = 80; var totalAvailableWidth = 762; var gapX = 6; var gapY = 8; var maxCardsPerRow = 10;
-        var cardW = Math.floor((totalAvailableWidth - (gapX * (maxCardsPerRow - 1))) / maxCardsPerRow); var cardH = 44;
-
-        // 🎯 नाम रैपिंग और ऑटो-क्लीनिंग फिक्स (कटना पूरी तरह बंद)
-        // 🎯 असली UI नाम ऑटो-रैप इंजन (नाम बदलेगा नहीं और पूरा आएगा)
+        var cardW = Math.floor((totalAvailableWidth - (gapX * (maxCardsPerRow - 1))) / maxCardsPerRow);
         var cardH = 54; 
         dynamicCards.forEach(function(card, index) {
             var colIdx = index % maxCardsPerRow; var rowIdx = Math.floor(index / maxCardsPerRow);
@@ -8921,7 +9241,7 @@ function applyVisitDateFilter() {
 // 🟢 नया मास्टर फ़ंक्शन: सभी मीटर रीडर्स की समरी नाम-वाइज एक ही फाइल में अलग-अलग पेजों पर डाउनलोड करने का इंजन
 function exportAllMRSummaryPDF() {
     if (!db) return alert("डेटाबेस तैयार नहीं है!");
-    if (loggedInReader.toUpperCase() !== "ANURAG SHAKYA") return alert("🚨 सुरक्षा अलर्ट: केवल एडमिन ही इस डेटा को एक्सेस कर सकता है!");
+    if (!isCurrentUserAdmin()) return alert("🚨 सुरक्षा अलर्ट: केवल एडमिन ही इस डेटा को एक्सेस कर सकता है!");
     
     showThinAlert("⏳ फ़िल्टर के अनुसार रीडर्स की समरी पैक फाइल जनरेट हो रही है...", false);
 
@@ -9074,7 +9394,7 @@ function exportAllMRSummaryPDF() {
         var totalPages = doc.internal.getNumberOfPages();
         for (var i = 1; i <= totalPages; i++) {
             doc.setPage(i); doc.setFontSize(10); doc.setTextColor(30, 58, 138); doc.setFont("Helvetica", "bold");
-            doc.text("All Meter Reader Summary Reports Pack | Developed By: Er. Anurag Shakya | Mo: 9761414105 - Page " + i + " of " + totalPages, doc.internal.pageSize.width / 2, doc.internal.pageSize.height - 20, { align: 'center' });
+            doc.text("All Meter Reader Summary Reports Pack | Developed By: Anurag Shakya | Mo: 9761414105 - Page " + i + " of " + totalPages, doc.internal.pageSize.width / 2, doc.internal.pageSize.height - 20, { align: 'center' });
         }
 
         // 🎯 [फाइल नेम डायनामिक इंजन]: 'Select All' होने पर All_MR, अन्यथा सिलेक्टेड लड़कों के नाम के आधार पर फाइल का नाम बनेगा
@@ -9230,7 +9550,7 @@ function exportAllMRSummaryPDF() {
         timestamp: new Date().getTime() 
     };
     
-    if (mode === "DYNAMIC_REPORT_EDIT" && loggedInReader.toUpperCase() === "ANURAG SHAKYA") {
+    if (mode === "DYNAMIC_REPORT_EDIT" && isCurrentUserAdmin()) {
         var dynInputs = document.querySelectorAll('.admin-dyn-input');
         var changedFields = {};
         
@@ -9584,6 +9904,7 @@ function triggerSilentBackgroundSync() {
                 localStorage.removeItem("app_active_report_type_ctx_" + loggedInReader);
                 localStorage.removeItem("data_last_updated_" + loggedInReader);
                 localStorage.removeItem("last_sync_time_ms_" + loggedInReader);
+                localStorage.removeItem("app_user_role_" + loggedInReader);
             }
             localStorage.clear();
             if (preservedReaders) {
@@ -9593,11 +9914,29 @@ function triggerSilentBackgroundSync() {
             console.error("Storage clear error:", e);
         }
 
-        loggedInReader = ""; 
+        // 🧹 IndexedDB और Memory Fallback का पूरा डेटा रीसेट करें ताकि पिछला डेटा न दिखे
+        try {
+            if (typeof memoryStorage !== "undefined") {
+                memoryStorage = { consumers: {}, saved_entries: {} };
+            }
+            if (db && typeof db.transaction === "function") {
+                var clearTx = db.transaction(["consumers", "saved_entries"], "readwrite");
+                clearTx.objectStore("consumers").clear();
+                clearTx.objectStore("saved_entries").clear();
+            }
+        } catch(idbClearErr) {
+            console.error("IndexedDB clear error:", idbClearErr);
+        }
+
+        loggedInReader = "";
+        loggedInUserRole = "READER";
+        cachedCurrentUser = "";
         adminSelectedReaders = [];
         currentActiveHub = "";
+        activeReportType = "";
         viewHistoryStack = [];
         globalReportsDatabaseCache = null;
+        globalAccountLookupMap = {};
         appSearchDatabaseCache = null;
 
         var entryForm = document.getElementById('entryForm');
@@ -9723,6 +10062,152 @@ function triggerSilentBackgroundSync() {
             }, 1000);
         };
     }
+    // 🔍 CONSUMER 360° LIVE SEARCH ENGINE (HOME SCREEN)
+    var c360SearchTimer = null;
+
+    function renderConsumer360CardsHtml(matched, resultsBox) {
+        if (!matched || matched.length === 0) {
+            resultsBox.innerHTML = '<div style="text-align:center; padding:10px; color:#dc2626; font-size:11.5px; font-weight:800;">🚨 पूरे ज़ोन/सर्कल में यह उपभोक्ता नहीं मिला!</div>';
+        } else {
+            resultsBox.innerHTML = matched.map(function(c) {
+                var acc = (c.accountNo || getRobustKey(c, "ACCOUNT NO") || "-").toString().trim();
+                var name = c.consumerName || getRobustKey(c, "CONSUMER-NAME") || "-";
+                var mob = getRobustKey(c, "Master Mobile Number") || "-";
+                var mm = getRobustKey(c, "LAST MONTH FINAL MM NO.") || c.lastMmNo || "-";
+                var div = getRobustKey(c, "DIVISION") || c.division || "-";
+                var mr = getReaderName(c) || "-";
+
+                // 🌍 ग्लोबल सर्च से मिले रिकॉर्ड को तुरंत RAM Cache में सेव करें ताकि पॉप-अप और Excel/PDF 0ms में खुलें
+                if (acc !== "-") {
+                    globalAccountLookupMap[acc] = c;
+                }
+
+                return '<div onclick="openConsumer360Popup(\'' + acc + '\')" style="padding:8px 10px; margin-bottom:5px; background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid #00baf2; border-radius:8px; cursor:pointer; transition:0.15s;" onmouseover="this.style.background=\'#f0f9ff\'" onmouseout="this.style.background=\'#ffffff\'">' +
+                       '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                           '<span style="font-size:12px; font-weight:900; color:#0f172a;">' + name + '</span>' +
+                           '<span style="font-size:10px; font-weight:800; background:#e0e7ff; color:#1e40af; padding:1px 6px; border-radius:4px;">' + div + '</span>' +
+                       '</div>' +
+                       '<div style="font-size:11px; font-weight:700; color:#0369a1; margin-top:2px;">A/C: <b>' + acc + '</b> | Mob: ' + mob + '</div>' +
+                       '<div style="font-size:10.5px; font-weight:700; color:#475569; margin-top:1px; display:flex; justify-content:space-between;">' +
+                           '<span>M-Mtr: ' + mm + '</span>' +
+                           '<span style="color:#059669;">MR: ' + mr + '</span>' +
+                       '</div>' +
+                       '</div>';
+            }).join('');
+        }
+        resultsBox.style.display = 'block';
+    }
+
+    function searchConsumer360Live(queryText) {
+        var clearBtn = document.getElementById('clearC360Btn');
+        var resultsBox = document.getElementById('consumer360ResultsList');
+        if (!resultsBox) return;
+
+        var cleanQ = (queryText || "").toString().replace(/[\r\n\t]+/g, " ").trim().toUpperCase();
+        if (clearBtn) clearBtn.style.display = cleanQ.length > 0 ? 'block' : 'none';
+
+        if (cleanQ.length < 3) {
+            resultsBox.style.display = 'none';
+            resultsBox.innerHTML = '';
+            return;
+        }
+
+        if (c360SearchTimer) clearTimeout(c360SearchTimer);
+        c360SearchTimer = setTimeout(function() {
+            var keywords = cleanQ.split(/\s+/).filter(Boolean);
+
+            // 1. पहले लोकल RAM कैशे में तुरंत खोजें (0ms)
+            var localMatched = [];
+            if (globalReportsDatabaseCache && globalReportsDatabaseCache.length > 0) {
+                for (var i = 0; i < globalReportsDatabaseCache.length; i++) {
+                    var item = globalReportsDatabaseCache[i] || {};
+                    var searchHaystack = [
+                        item.accountNo || "",
+                        item.consumerName || getRobustKey(item, "CONSUMER-NAME") || "",
+                        getRobustKey(item, "Master Mobile Number") || "",
+                        getRobustKey(item, "ADDRESS") || "",
+                        getRobustKey(item, "LAST MONTH FINAL MM NO.") || item.lastMmNo || "",
+                        getRobustKey(item, "LAST MONTH FINAL PM NO.") || item.lastPmNo || ""
+                    ].join(" ").toUpperCase();
+
+                    var allMatch = true;
+                    for (var k = 0; k < keywords.length; k++) {
+                        if (searchHaystack.indexOf(keywords[k]) === -1) { allMatch = false; break; }
+                    }
+                    if (allMatch) {
+                        localMatched.push(item);
+                        if (localMatched.length >= 25) break;
+                    }
+                }
+            }
+
+            // ⚡ 0ms Instant Local Search (20,000+ डेटा में बिना इंटरनेट के भी तुरंत खोजेगा)
+            if (globalReportsDatabaseCache && globalReportsDatabaseCache.length > 0) {
+                renderConsumer360CardsHtml(localMatched, resultsBox);
+            } else {
+                ensureRamCacheLoaded(function(allData) {
+                    var reMatched = [];
+                    for (var i = 0; i < allData.length; i++) {
+                        var item = allData[i] || {};
+                        var hay = [
+                            item.accountNo || "",
+                            item.consumerName || getRobustKey(item, "CONSUMER-NAME") || "",
+                            getRobustKey(item, "Master Mobile Number") || "",
+                            getRobustKey(item, "ADDRESS") || "",
+                            getRobustKey(item, "LAST MONTH FINAL MM NO.") || item.lastMmNo || "",
+                            getRobustKey(item, "LAST MONTH FINAL PM NO.") || item.lastPmNo || ""
+                        ].join(" ").toUpperCase();
+
+                        var ok = true;
+                        for (var k = 0; k < keywords.length; k++) {
+                            if (hay.indexOf(keywords[k]) === -1) { ok = false; break; }
+                        }
+                        if (ok) {
+                            reMatched.push(item);
+                            if (reMatched.length >= 25) break;
+                        }
+                    }
+                    renderConsumer360CardsHtml(reMatched, resultsBox);
+                });
+            }
+        }, 80);
+    }
+
+    function clearConsumer360Search() {
+        var inp = document.getElementById('homeConsumer360Input');
+        var clearBtn = document.getElementById('clearC360Btn');
+        var resultsBox = document.getElementById('consumer360ResultsList');
+        if (inp) inp.value = '';
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (resultsBox) {
+            resultsBox.style.display = 'none';
+            resultsBox.innerHTML = '';
+        }
+    }
+
+    function startVoiceSearch360() {
+        var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) return alert("🚨 इस डिवाइस में वॉयस सर्च उपलब्ध नहीं है!");
+        var recognition = new SpeechRecognition();
+        recognition.lang = 'hi-IN';
+        showThinAlert("🎙️ बोलिए, मैं सुन रहा हूँ...", false);
+        recognition.start();
+        recognition.onresult = function(event) {
+            var txt = event.results[0][0].transcript || "";
+            if (txt.endsWith('.')) txt = txt.slice(0, -1);
+            var inp = document.getElementById('homeConsumer360Input');
+            if (inp) {
+                inp.value = txt;
+                searchConsumer360Live(txt);
+                showThinAlert("🔍 खोजा गया: " + txt, true);
+            }
+        };
+    }
+
+    function openConsumer360Popup(accNo) {
+        openQuickViewModal(accNo, 'STANDARD');
+    }
+
     // 🚀 QUICK VIEW & SWIPE LOGIC
     var quickViewAccList = []; 
     var quickViewCurrentIndex = 0;
@@ -9756,8 +10241,7 @@ function triggerSilentBackgroundSync() {
     quickViewCurrentIndex = quickViewAccList.indexOf(accNo);
     if(quickViewCurrentIndex === -1) { quickViewAccList = [accNo]; quickViewCurrentIndex = 0; }
 
-    db.transaction("consumers", "readonly").objectStore("consumers").get(accNo).onsuccess = function(e) {
-        var record = e.target.result; 
+    var renderQuickViewRecord = function(record) {
         if(!record) return alert("उपभोक्ता का डेटा नहीं मिला!");
 
         var name = record["CONSUMER-NAME"] || record["CONSUMER NAME"] || "-";
@@ -9791,166 +10275,67 @@ function triggerSilentBackgroundSync() {
         var mriKw = record["MRI MD KW"] || "-";
         var mriKva = record["MRI MD KVA"] || "-";
 
-        var html = "";
-        var currentUserLower = (loggedInReader || "").toString().trim().toUpperCase();
-
-        // 👑 नियम 1: एडमिन (ANURAG SHAKYA / ADMIN) लॉगिन पर पूरा विस्तृत फॉर्म विवरण दिखेगा
-        if (currentUserLower === "ANURAG SHAKYA" || currentUserLower === "ADMIN") {
-            var contentContainerNode = document.getElementById('quickViewContent');
-            if (contentContainerNode) {
-                contentContainerNode.style.setProperty("display", "block", "important");
-            }
-
-            html = '<div style="border: 1.5px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: #ffffff; width: 100%; box-sizing: border-box; font-size: 12.5px; color: #0f172a; box-shadow: 0 4px 15px rgba(15,23,42,0.04);">' +
-                   '<!-- Card Sub Header -->' +
-                   '<div style="text-align: center; font-weight: 900; font-size: 13.5px; border-bottom: 2px solid #bfdbfe; padding: 8px 10px; background: linear-gradient(90deg, #1e40af, #3b82f6); color: #ffffff; letter-spacing: 0.5px; text-transform: uppercase;">Consumer Details Form</div>' +
-                   
-                   '<!-- Row 1 -->' +
-                   '<div style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #e2e8f0;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">DIVISION</span><b style="color:#1e40af; font-size:12.5px;">' + division + '</b></div>' +
-                   '<div style="padding: 7px 10px;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">SUB DIVISION</span><b style="color:#0f172a; font-size:12.5px;">' + subdivision + '</b></div>' +
-                   '</div>' +
-                   
-                   '<!-- Row 2 -->' +
-                   '<div style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #e2e8f0;">' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #e2e8f0;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">ACCOUNT ID</span><b style="color:#1e3a8a; font-size:14px; background:#eff6ff; padding:1px 6px; border-radius:4px; border:1px solid #bfdbfe;">' + accNo + '</b></div>' +
-                   '<div style="padding: 7px 10px;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">CONSUMER MOBILE</span><b style="color:#0284c7; font-size:13px;"><i class="fa-solid fa-phone" style="font-size:10px;"></i> ' + mobile + '</b></div>' +
-                   '</div>' +
-                   
-                   '<!-- Row 3 -->' +
-                   '<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #e2e8f0;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">CONSUMER NAME</span><b style="color:#0f172a; font-size:13px;">' + name + '</b></div>' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #e2e8f0;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">LOAD IN KW</span><b style="color:#ea580c; font-size:13px; background:#fff7ed; padding:1px 6px; border-radius:4px; border:1px solid #fed7aa;">' + loadInKw + ' KW</b></div>' +
-                   '<div style="padding: 7px 10px;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">TARIFF</span><b style="color:#7c3aed; font-size:12.5px; background:#faf5ff; padding:1px 6px; border-radius:4px; border:1px solid #e9d5ff;">' + tariffVal + '</b></div>' +
-                   '</div>' +
-                   
-                   '<!-- Row 4 -->' +
-                   '<div style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #e2e8f0;">' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #e2e8f0;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">ADDRESS</span><span style="font-weight:700; color:#334155; font-size:11.5px; line-height:1.3;">' + address + '</span></div>' +
-                   '<div style="padding: 7px 10px;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">SITE REMARK</span><b style="color:#4338ca; font-size:12px;">' + remarkGen + '</b></div>' +
-                   '</div>' +
-                   
-                   '<!-- Row 5 (Main Meter) -->' +
-                   '<div style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #e2e8f0; background: #eff6ff;">' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #dbeafe;"><span style="color:#1e40af; font-weight:800; font-size:11px; display:block;"><i class="fa-solid fa-bolt"></i> MAIN METER REMARK</span><b style="color:#1d4ed8; font-size:12px;">' + remMain + '</b></div>' +
-                   '<div style="padding: 7px 10px;"><span style="color:#1e40af; font-weight:800; font-size:11px; display:block;">MAIN METER NO.</span><b style="color:#0f172a; font-size:12.5px;">' + mainMtr + '</b></div>' +
-                   '</div>' +
-                   
-                   '<!-- Row 6 (Pole Meter) -->' +
-                   '<div style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #e2e8f0; background: #f0fdfa;">' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #ccfbf1;"><span style="color:#0f766e; font-weight:800; font-size:11px; display:block;"><i class="fa-solid fa-box"></i> POLE METER REMARK</span><b style="color:#0d9488; font-size:12px;">' + remPole + '</b></div>' +
-                   '<div style="padding: 7px 10px;"><span style="color:#0f766e; font-weight:800; font-size:11px; display:block;">POLE METER NO.</span><b style="color:#0f172a; font-size:12.5px;">' + poleMtr + '</b></div>' +
-                   '</div>' +
-                   
-                   '<!-- Row 7 (MR Details) -->' +
-                   '<div style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid #cbd5e1; background: #f8fafc;">' +
-                   '<div style="padding: 7px 10px; border-right: 1px solid #e2e8f0;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">METER READER</span><b style="color:#0f172a; font-size:12.5px;">' + mrName + '</b></div>' +
-                   '<div style="padding: 7px 10px;"><span style="color:#64748b; font-weight:800; font-size:11px; display:block;">MR MOBILE NO.</span><b style="color:#166534; font-size:12.5px;">' + mrMobile + '</b></div>' +
-                   '</div>' +
-                   
-                   '<!-- Reading Header Strip -->' +
-                   '<div style="text-align: center; font-weight: 900; font-size: 12.5px; padding: 6px 0; background: #0f172a; color: #ffffff; letter-spacing: 0.5px; text-transform: uppercase;"><i class="fa-solid fa-gauge-high"></i> Reading Details</div>' +
-                   
-                   '<!-- Manual Reading -->' +
-                   '<div style="text-align: left; font-weight: 800; padding: 5px 10px; background: #f1f5f9; color: #475569; font-size: 11px; border-bottom: 1px solid #cbd5e1;"><i class="fa-solid fa-pen"></i> MANUAL READING</div>' +
-                   '<table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 12px;">' +
-                   '<tr style="font-weight: 800; background: #f8fafc; border-bottom: 1px solid #cbd5e1; color: #334155;">' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">Date</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">KWH</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">KVAH</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">MD KW</td>' +
-                   '<td style="padding: 6px 4px; width: 20%;">MD KVA</td>' +
-                   '</tr>' +
-                   '<tr style="border-bottom: 1.5px solid #cbd5e1; background: #ffffff;">' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight:700; color:#64748b;">' + visitDate + '</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight: 900; color:#15803d;">' + manKwh + '</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight: 900; color:#15803d;">' + manKvah + '</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight: 800; color:#b45309;">' + manKw + '</td>' +
-                   '<td style="padding: 7px 4px; font-weight: 800; color:#b45309;">' + manKva + '</td>' +
-                   '</tr>' +
-                   '</table>' +
-                   
-                   '<!-- MRI Reading -->' +
-                   '<div style="text-align: left; font-weight: 800; padding: 5px 10px; background: #eff6ff; color: #1e40af; font-size: 11px; border-bottom: 1px solid #bfdbfe;"><i class="fa-solid fa-microchip"></i> MRI READING</div>' +
-                   '<table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 12px;">' +
-                   '<tr style="font-weight: 800; background: #f8fafc; border-bottom: 1px solid #cbd5e1; color: #334155;">' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">Date</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">KWH</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">KVAH</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 6px 4px; width: 20%;">MD KW</td>' +
-                   '<td style="padding: 6px 4px; width: 20%;">MD KVA</td>' +
-                   '</tr>' +
-                   '<tr style="background: #ffffff;">' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight:700; color:#64748b;">' + visitDate + '</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight: 900; color: #2563eb;">' + mriKwh + '</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight: 900; color: #2563eb;">' + mriKvah + '</td>' +
-                   '<td style="border-right: 1px solid #e2e8f0; padding: 7px 4px; font-weight: 800; color: #7c3aed;">' + mriKw + '</td>' +
-                   '<td style="padding: 7px 4px; font-weight: 800; color: #7c3aed;">' + mriKva + '</td>' +
-                   '</tr>' +
-                   '</table>' +
-                   '</div>';
-        } else {
-            // 👦 नियम 2: मीटर रीडर (लड़कों) के लिए प्रोफेशनल कार्ड ग्रिड लेआउट
-            var contentContainerNode = document.getElementById('quickViewContent');
-            if (contentContainerNode) {
-                contentContainerNode.style.setProperty("display", "block", "important");
-            }
-
-            var targetCols = [
-                "DIVISION", "ACCOUNT NO", "CONSUMER-NAME", "ADDRESS", "LOAD IN KW", 
-                "Consumer Catogary", // 🎯 नया: TARIFF (Load के बाद)
-                "LOAD GROUP (5-10-50)", "FINAL VISIT DATE", "LAST MONTH FINAL MM NO.", 
-                "LAST MONTH FINAL MM MAKE", "EXCEPTION TYPE (MAIN METER)", 
-                "FINAL_MAIN_METER_SITE_REMARK", "REMARK", "FINAL_POLE_METER_SITE_REMARK",
-                "IS MRI AVAILABLE (MAIN METER)", "LAST MONTH FINAL PM NO.", 
-                "LAST MONTH FINAL PM MAKE", "EXCEPTION TYPE (POLE METER)", "IS MRI AVAILABLE (POLE METER)",
-                "MR NAME", "MR MOBILE NO."
-            ];
-
-            html = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; background:#f8fafc; padding:6px 10px; border-radius:8px; border:1px solid #e2e8f0;">' +
-                   '<span style="font-size:12px; font-weight:900; color:#1e3a8a;"><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> ' + accNo + '</span>' +
-                   '<button onclick="exportSingleConsumerPDF(event, \'' + accNo + '\', \'MASTER_COLS\')" class="export-btn mini pdf-bg" style="padding: 4px 10px; font-size: 10.5px; border-radius:6px;"><i class="fa-solid fa-file-pdf"></i> PDF</button>' +
-                   '</div>';
-
-            html += '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%; box-sizing:border-box;">';
-
-            targetCols.forEach(function(colName) {
-                if (!colName || colName.trim() === "") return;
-                var val = "-";
-                
-                if (colName === "MR NAME") {
-                    val = record["VISIT LAST MONTH"] || getReaderName(record) || "-";
-                } else if (colName === "MR MOBILE NO.") {
-                    val = record["MR MOBILE NO."] || record["MR MOBILE NO"] || record["Master Mobile Number"] || "-";
-                } else {
-                    val = getRobustKey(record, colName);
-                }
-
-                var displayVal = (val !== undefined && val !== null && val.toString().trim() !== "") ? val : "-";
-                var printableKeyLabel = colName.replace(/_/g, ' ').toUpperCase();
-                
-                // 🎯 नया: Consumer Catogary को "TARIFF" के रूप में दिखाएँ
-                if (colName === "Consumer Catogary") {
-                    printableKeyLabel = "TARIFF";
-                }
-
-                if (colName === "MR MOBILE NO." && displayVal !== "-" && displayVal.length >= 10) {
-                    displayVal = '<a href="tel:' + displayVal + '" style="color:#0284c7; text-decoration:none; font-weight:800;"><i class="fa-solid fa-phone" style="font-size:9px;"></i> ' + displayVal + '</a>';
-                }
-
-                var isWide = (colName === "CONSUMER-NAME" || colName === "ADDRESS" || colName.includes("REMARK"));
-                var gridSpan = isWide ? "grid-column: span 2;" : "";
-                var cardBg = (colName.includes("MAIN") || colName.includes("MM")) ? "#eff6ff" : (colName.includes("POLE") || colName.includes("PM")) ? "#f0fdfa" : "#f8fafc";
-                var labelColor = (colName.includes("MAIN")) ? "#1e40af" : (colName.includes("POLE")) ? "#0f766e" : "#475569";
-
-                html += '<div style="' + gridSpan + ' background:' + cardBg + '; border:1px solid #e2e8f0; border-radius:8px; padding:6px 8px; box-sizing:border-box;">' +
-                        '<div style="font-size:9.5px; font-weight:800; color:' + labelColor + '; letter-spacing:0.3px; text-transform:uppercase;">' + printableKeyLabel + '</div>' +
-                        '<div style="font-size:11.5px; font-weight:800; color:#0f172a; margin-top:2px; word-break:break-word; line-height:1.25;">' + displayVal + '</div>' +
-                        '</div>';
-            });
-
-            html += '</div>';
+        var contentContainerNode = document.getElementById('quickViewContent');
+        if (contentContainerNode) {
+            contentContainerNode.style.setProperty("display", "block", "important");
         }
+
+        var targetCols = [
+            "DIVISION", "ACCOUNT NO", "CONSUMER-NAME", "ADDRESS", "LOAD IN KW", 
+            "Consumer Catogary",
+            "LOAD GROUP (5-10-50)", "FINAL VISIT DATE", "LAST MONTH FINAL MM NO.", 
+            "LAST MONTH FINAL MM MAKE", "EXCEPTION TYPE (MAIN METER)", 
+            "FINAL_MAIN_METER_SITE_REMARK", "REMARK", "FINAL_POLE_METER_SITE_REMARK",
+            "IS MRI AVAILABLE (MAIN METER)", "LAST MONTH FINAL PM NO.", 
+            "LAST MONTH FINAL PM MAKE", "EXCEPTION TYPE (POLE METER)", "IS MRI AVAILABLE (POLE METER)",
+            "MR NAME", "MR MOBILE NO."
+        ];
+
+        var html = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; background:#f8fafc; padding:6px 10px; border-radius:8px; border:1px solid #e2e8f0;">' +
+               '<span style="font-size:12px; font-weight:900; color:#1e3a8a;"><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> ' + accNo + '</span>' +
+               '<div style="display:flex; gap:6px; align-items:center;">' +
+                   '<button type="button" onclick="exportSingleConsumerExcel(event, \'' + accNo + '\', \'FULL\')" class="export-btn mini excel-bg" style="padding: 4px 10px; font-size: 10.5px; border-radius:6px;"><i class="fa-solid fa-file-excel"></i> Excel</button>' +
+                   '<button type="button" onclick="exportSingleConsumerPDF(event, \'' + accNo + '\', \'FULL\')" class="export-btn mini pdf-bg" style="padding: 4px 10px; font-size: 10.5px; border-radius:6px;"><i class="fa-solid fa-file-pdf"></i> PDF</button>' +
+               '</div>' +
+               '</div>';
+
+        html += '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%; box-sizing:border-box;">';
+
+        targetCols.forEach(function(colName) {
+            if (!colName || colName.trim() === "") return;
+            var val = "-";
+            
+            if (colName === "MR NAME") {
+                val = record["VISIT LAST MONTH"] || getReaderName(record) || "-";
+            } else if (colName === "MR MOBILE NO.") {
+                val = record["MR MOBILE NO."] || record["MR MOBILE NO"] || record["Master Mobile Number"] || "-";
+            } else {
+                val = getRobustKey(record, colName);
+            }
+
+            var displayVal = (val !== undefined && val !== null && val.toString().trim() !== "") ? val : "-";
+            var printableKeyLabel = colName.replace(/_/g, ' ').toUpperCase();
+            
+            if (colName === "Consumer Catogary") {
+                printableKeyLabel = "TARIFF";
+            }
+
+            if (colName === "MR MOBILE NO." && displayVal !== "-" && displayVal.length >= 10) {
+                displayVal = '<a href="tel:' + displayVal + '" style="color:#0284c7; text-decoration:none; font-weight:800;"><i class="fa-solid fa-phone" style="font-size:9px;"></i> ' + displayVal + '</a>';
+            }
+
+            var isWide = (colName === "CONSUMER-NAME" || colName === "ADDRESS" || colName.includes("REMARK"));
+            var gridSpan = isWide ? "grid-column: span 2;" : "";
+            var cardBg = (colName.includes("MAIN") || colName.includes("MM")) ? "#eff6ff" : (colName.includes("POLE") || colName.includes("PM")) ? "#f0fdfa" : "#f8fafc";
+            var labelColor = (colName.includes("MAIN")) ? "#1e40af" : (colName.includes("POLE")) ? "#0f766e" : "#475569";
+
+            html += '<div style="' + gridSpan + ' background:' + cardBg + '; border:1px solid #e2e8f0; border-radius:8px; padding:6px 8px; box-sizing:border-box;">' +
+                    '<div style="font-size:9.5px; font-weight:800; color:' + labelColor + '; letter-spacing:0.3px; text-transform:uppercase;">' + printableKeyLabel + '</div>' +
+                    '<div style="font-size:11.5px; font-weight:800; color:#0f172a; margin-top:2px; word-break:break-word; line-height:1.25;">' + displayVal + '</div>' +
+                    '</div>';
+        });
+
+        html += '</div>';
 
         document.getElementById('quickViewContent').innerHTML = html;
         document.getElementById('quickViewContent').scrollTop = 0;
@@ -9960,7 +10345,7 @@ function triggerSilentBackgroundSync() {
         var currentLoggedInUser = (loggedInReader || "").toString().trim().toUpperCase();
         var editBtnNode = document.getElementById('quickViewEditBtn');
         
-        var isAdminUser = (currentLoggedInUser === "ANURAG SHAKYA" || currentLoggedInUser === "ADMIN");
+        var isAdminUser = isCurrentUserAdmin();
         var canEdit = isAdminUser || (itemOwner === currentLoggedInUser && currentLoggedInUser !== "");
         
         if (editBtnNode) {
@@ -9987,11 +10372,29 @@ function triggerSilentBackgroundSync() {
             openForm(accNo, targetMode); 
         };
 
+        var xlBtn = document.getElementById('qvExportExcelBtn');
+        var pdfBtn = document.getElementById('qvExportPdfBtn');
+        if (xlBtn) {
+            xlBtn.onclick = function(ev) { exportSingleConsumerExcel(ev, accNo, 'FULL'); };
+        }
+        if (pdfBtn) {
+            pdfBtn.onclick = function(ev) { exportSingleConsumerPDF(ev, accNo, 'FULL'); };
+        }
+
         var modalNode = document.getElementById('quickViewModal');
         modalNode.setAttribute('data-current-mode', mode || '');
         modalNode.style.display = 'flex';
         history.pushState({ page: 'modal_quickview' }, "", window.location.href);
     };
+
+    // ⚡ RAM Cache से तुरंत उठाएं (0ms), न मिलने पर DB से लें
+    if (globalAccountLookupMap && globalAccountLookupMap[accNo]) {
+        renderQuickViewRecord(globalAccountLookupMap[accNo]);
+    } else if (db) {
+        db.transaction("consumers", "readonly").objectStore("consumers").get(accNo).onsuccess = function(e) {
+            renderQuickViewRecord(e.target.result);
+        };
+    }
 }
 
 // फिक्स: दोनों फंक्शन्स को मिलाकर एक परफेक्ट नेविगेशन इंजन बनाया
@@ -10192,10 +10595,10 @@ function evaluateCustomCondition(item, conditionStr) {
         <div id="quickViewContent" style="display:block; margin-bottom:8px; overflow-y:auto; flex:1; padding-right:2px; box-sizing:border-box; -webkit-overflow-scrolling:touch;">
         </div>
 
-        <!-- Bottom Action Bar (Clear & Direct) -->
+        <!-- Bottom Action Bar (Clean Navigation Only) -->
         <div style="display:flex; gap:8px; align-items:center; padding-top:8px; border-top:1.5px solid #e2e8f0; margin-top:auto;">
             <button onclick="quickViewNavigate(-1)" class="btn" style="flex:1; background:#64748b !important; padding:9px; font-size:12px; margin-bottom:0; border-radius:8px;">
-                <i class="fa-solid fa-chevron-left"></i> Previous
+                <i class="fa-solid fa-chevron-left"></i> Prev
             </button>
             <button id="quickViewEditBtn" class="btn" style="flex:2; background:linear-gradient(90deg, #059669, #10b981) !important; padding:9px; font-size:12.5px; margin-bottom:0; border-radius:8px; box-shadow:0 4px 10px rgba(16,185,129,0.3);">
                 <i class="fa-solid fa-pen-to-square"></i> Open Entry Form
@@ -10246,9 +10649,7 @@ function evaluateCustomCondition(item, conditionStr) {
             };
         }
         
-        // ब्राउज़र के पुराने alert को override कर रहे हैं
-    // ब्राउज़र के पुराने alert को override कर रहे हैं
-    window.alert = function(msg) { customAlert(msg); };
+        window.alert = function(msg) { customAlert(msg); };
 
     // ⚡ [सुपर-फास्ट रैम इंजन]: बिना डेटाबेस को छुए मिलीसेकंड में कैटेगरी रेंडर करने का कोर ड्राइवर
     window.toggleReportCategorySection = function(categoryKey) {
@@ -10709,8 +11110,7 @@ function renderAnalyticsDashboardEngine() {
             window.billDeliveredArr.push(m.dynamicCounts['bill_delivered_status'] || 0);
         });
         
-        // लूप खत्म होने के बाद चार्ट बनाने से पहले एरे को दोबारा सिंक करें ताकि पुराना कचरा साफ़ रहे
-        if (!window.billDeliveredArr) { window.billDeliveredArr = []; }
+        
         
         document.getElementById('analyticsMatrixTableBody').innerHTML = matrixHtml;
 
@@ -11149,7 +11549,7 @@ function exportAnalyticsReportPDF() {
 
         // 👑 कॉरपोरेट ब्रांडिंग फुटर पट्टी
         doc.setFontSize(8); doc.setTextColor(148, 163, 184); doc.setFont("Helvetica", "normal");
-        doc.text('Generated via DvVNL Reading Tool | Sai Computers Ltd Mainpuri | Technical Support: 9761414105', pageWidth / 2, doc.internal.pageSize.height - 20, { align: 'center' }); 
+        doc.text('Generated via DvVNL Reading Tool | Sai Computers Ltd  | Technical Support: 9761414105', pageWidth / 2, doc.internal.pageSize.height - 20, { align: 'center' }); 
 
         var filename = "Reading_Deatils_" + accNo + "_" + getFormattedDateTimeForFile() + ".pdf";
         if (typeof AndroidBridge !== "undefined" && AndroidBridge.processBase64Download) {
@@ -11791,7 +12191,7 @@ function downloadColorfulDashboardPDF() {
         doc.setFontSize(8);
         doc.setTextColor(148, 163, 184);
         doc.setFont("Helvetica", "bold");
-        doc.text("DvVNL Billing Tool | Sai Computers Ltd Mainpuri | Developed by: Er. Anurag Shakya (Mo: 9761414105)", pW / 2, pH - 12, { align: 'center' });
+        doc.text("DvVNL Billing Tool | Sai Computers Ltd  | Developed by:Anurag Shakya (Mo: 9761414105)", pW / 2, pH - 12, { align: 'center' });
 
         var filename = "Dashboard_Report_Data_" + getFormattedDateTimeForFile() + ".pdf";
 
