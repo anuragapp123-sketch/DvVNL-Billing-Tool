@@ -5,7 +5,7 @@
 <script>
   (function() {
     // ⚠️ अपना नया Deployment URL यहाँ पेस्ट करें
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1QV7fCg0DAp5xTvFp2fuq2yZpvHx8JNHPPgmPwIMrCvpI0ZpHGJtAHAT-1sOaJxge/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEv1NQ-XTi1DNKnCPArrt3meRVrfoaNQNsABojiGd8p1HZ0Y0VNgcqG9t7K7C6TYeq/exec";
 
     function invokeServerMethod(propKey, args, successCallback, failureCallback) {
       if (typeof propKey !== "string" || !propKey) return;
@@ -1527,64 +1527,76 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                 </div>
             </div>
 
-            <!-- 🔍 SLIM CONSUMER 360° SEARCH BAR -->
-            <div id="consumer360HomeSearchBox" style="max-width: 440px; margin: 0 auto 12px auto; width: 100%; box-sizing: border-box; position: relative; z-index: 50;">
-                <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-left: 5px solid #00baf2; border-radius: 14px; padding: 6px 8px; box-shadow: 0 4px 12px rgba(0, 41, 112, 0.06);">
-                    <div style="position: relative; display: flex; align-items: center; gap: 6px;">
-                        <span style="font-size: 10.5px; font-weight: 900; color: #002970; padding-left: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;">
-                            <i class="fa-solid fa-magnifying-glass" style="color: #0284c7; font-size: 11px;"></i> 360°
-                        </span>
-                        <div style="position: relative; flex: 1; display: flex; align-items: center;">
-                            <input type="text" id="homeConsumer360Input" 
-                                   placeholder="किसी भी उपभोक्ता को यहाँ खोजें..." 
-                                   onkeyup="searchConsumer360Live(this.value)"
-                                   oninput="searchConsumer360Live(this.value)"
-                                   onchange="searchConsumer360Live(this.value)"
-                                   onpaste="var el = this; setTimeout(function() { searchConsumer360Live(el.value); }, 10);"
-                                   style="width: 100%; height: 32px; padding: 4px 52px 4px 10px; border: 1px solid #e2e8f0; border-radius: 9px; font-size: 11.5px; font-weight: 700; color: #0f172a; background: #f8fafc; box-sizing: border-box;">
-                            <span id="clearC360Btn" onclick="clearConsumer360Search()" style="display: none; position: absolute; right: 30px; color: #64748b; cursor: pointer; font-size: 12px; font-weight: 900; padding: 2px 4px; z-index: 6;" title="Clear">✕</span>
-                            <button type="button" onclick="startVoiceSearch360()" style="position: absolute; right: 4px; width: 24px; height: 24px; border-radius: 7px; border: none; background: #00baf2; color: #ffffff; cursor: pointer; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; z-index: 6;" title="Voice Search">
-                                <i class="fa-solid fa-microphone"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div id="consumer360ResultsList" style="display: none; margin-top: 6px; max-height: 250px; overflow-y: auto; border-top: 1px dashed #cbd5e1; padding-top: 6px;"></div>
-                </div>
-            </div>
-
-            <!-- 🌟 मुख्य 4 बड़े राउंडेड कार्ड्स (डिफ़ॉल्ट रूप से केवल यही 4 कार्ड्स दिखेंगे) -->
-            <div id="mainHubCardsContainer" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 5px 5px 15px 5px; width: 100%; max-width: 440px; margin: 0 auto 12px auto; box-sizing: border-box;">
+            <!-- 🌟 मुख्य 5 बड़े राउंडेड कार्ड्स (Consumer 360° Search Card सहित - Mobile & Desktop Perfect) -->
+            <div id="mainHubCardsContainer" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 4px 4px 12px 4px; width: 100%; max-width: 440px; margin: 0 auto 10px auto; box-sizing: border-box;">
                 <style>
                     .portal-square-card {
                         background: #ffffff;
                         border: 2px solid #e2e8f0;
-                        border-radius: 32px;
-                        padding: 26px 12px;
+                        border-radius: 26px;
+                        padding: 18px 10px;
                         display: flex;
                         flex-direction: column;
                         align-items: center;
                         justify-content: center;
                         cursor: pointer;
-                        box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
-                        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-                        min-height: 145px;
+                        box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.11);
+                        transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        min-height: 122px;
                         user-select: none;
+                        box-sizing: border-box;
                     }
-                    .portal-square-card:active { transform: scale(0.92); }
+                    .portal-square-card:active { transform: scale(0.93); }
                     .portal-square-card .icon-box {
-                        width: 72px;
-                        height: 72px;
-                        border-radius: 24px;
+                        width: 60px;
+                        height: 60px;
+                        border-radius: 20px;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        margin-bottom: 14px;
+                        margin-bottom: 10px;
                     }
-                    .portal-square-card i { font-size: 34px; }
-                    .portal-square-card span { font-size: 14px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; color: #0f172a; }
+                    .portal-square-card i { font-size: 28px; }
+                    .portal-square-card span { font-size: 13px; font-weight: 900; letter-spacing: 0.4px; text-transform: uppercase; color: #0f172a; text-align: center; }
+                    .portal-square-card.full-width-hero {
+                        grid-column: 1 / -1;
+                        flex-direction: row;
+                        justify-content: flex-start;
+                        gap: 16px;
+                        padding: 14px 18px;
+                        min-height: 82px;
+                        border: 2px solid #7dd3fc;
+                        background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+                    }
+                    .portal-square-card.full-width-hero .icon-box {
+                        margin-bottom: 0;
+                        width: 56px;
+                        height: 56px;
+                        flex-shrink: 0;
+                    }
+                    @media (max-width: 420px) {
+                        #mainHubCardsContainer { gap: 10px !important; }
+                        .portal-square-card { min-height: 112px !important; padding: 14px 8px !important; border-radius: 22px !important; }
+                        .portal-square-card .icon-box { width: 52px !important; height: 52px !important; border-radius: 16px !important; margin-bottom: 8px !important; }
+                        .portal-square-card i { font-size: 24px !important; }
+                        .portal-square-card span { font-size: 12px !important; }
+                        .portal-square-card.full-width-hero { min-height: 76px !important; padding: 12px 14px !important; }
+                    }
                 </style>
 
-                <!-- कार्ड 1: Dashboard (Speedometer Gauge) -->
+                <!-- कार्ड 1 (Hero Top): Consumer 360° Universal Search -->
+                <div class="portal-square-card full-width-hero" onclick="selectHubMode('search360')">
+                    <div class="icon-box" style="background: linear-gradient(135deg, #bae6fd, #7dd3fc);">
+                        <i class="fa-solid fa-magnifying-glass-location" style="color: #0284c7;"></i>
+                    </div>
+                    <div style="text-align: left; min-width: 0; flex: 1;">
+                        <span style="display: block; text-align: left; font-size: 14px; color: #0c4a6e;">Consumer 360° Search</span>
+                        <small style="display: block; font-size: 10.5px; font-weight: 700; color: #0369a1; margin-top: 2px; line-height: 1.25;">Account, Meter No, Name, Address या Remark से तुरंत खोजें</small>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: #0284c7; font-size: 15px;"></i>
+                </div>
+
+                <!-- कार्ड 2: Dashboard -->
                 <div class="portal-square-card" onclick="selectHubMode('dashboard')">
                     <div class="icon-box" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe);">
                         <i class="fa-solid fa-gauge-high" style="color: #2563eb;"></i>
@@ -1592,7 +1604,7 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                     <span>Dashboard</span>
                 </div>
 
-                <!-- कार्ड 2: Consumers (User Group) -->
+                <!-- कार्ड 3: Consumers -->
                 <div class="portal-square-card" onclick="selectHubMode('consumers')">
                     <div class="icon-box" style="background: linear-gradient(135deg, #e0e7ff, #c7d2fe);">
                         <i class="fa-solid fa-user-group" style="color: #4f46e5;"></i>
@@ -1600,7 +1612,7 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                     <span>Consumers</span>
                 </div>
 
-                <!-- कार्ड 3: Bills (Receipt) -->
+                <!-- कार्ड 4: Bills -->
                 <div class="portal-square-card" onclick="selectHubMode('bills')">
                     <div class="icon-box" style="background: linear-gradient(135deg, #ffedd5, #fed7aa);">
                         <i class="fa-solid fa-receipt" style="color: #ea580c;"></i>
@@ -1608,12 +1620,36 @@ body.desktop-force .tab-btn span { font-size: 12.5px !important; font-weight: 70
                     <span>Bills</span>
                 </div>
 
-                <!-- कार्ड 4: Reports (Chart Line) -->
+                <!-- कार्ड 5: Reports -->
                 <div class="portal-square-card" onclick="selectHubMode('reports')">
                     <div class="icon-box" style="background: linear-gradient(135deg, #ccfbf1, #99f6e4);">
                         <i class="fa-solid fa-chart-line" style="color: #0d9488;"></i>
                     </div>
                     <span>Reports</span>
+                </div>
+            </div>
+
+            <!-- 🔍 DEDICATED CONSUMER 360° SEARCH PANEL (कार्ड क्लिक पर खुलेगा) -->
+            <div id="consumer360HomeSearchBox" style="display: none; max-width: 440px; margin: 0 auto 14px auto; width: 100%; box-sizing: border-box;">
+                <div style="background: #ffffff; border: 1.5px solid #38bdf8; border-radius: 16px; padding: 12px; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);">
+                    <div style="font-size: 11px; font-weight: 800; color: #0369a1; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+                        <span><i class="fa-solid fa-id-card-clip"></i> पूरे मास्टर डाटा में खोजें</span>
+                        <span style="font-size: 9.5px; background: #e0f2fe; padding: 2px 7px; border-radius: 8px;">ALL METERS & REMARKS</span>
+                    </div>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 11px; color: #0284c7; font-size: 13px; z-index: 6;"></i>
+                        <input type="text" id="homeConsumer360Input" 
+                               placeholder="Account ID, कोई भी Meter No, नाम, पता या Remark..." 
+                               onkeyup="searchConsumer360Live(this.value)"
+                               oninput="searchConsumer360Live(this.value)"
+                               onpaste="var el = this; setTimeout(function() { searchConsumer360Live(el.value); }, 10);"
+                               style="width: 100%; height: 40px; padding: 6px 64px 6px 32px; border: 1.5px solid #bae6fd; border-radius: 11px; font-size: 12.5px; font-weight: 700; color: #0f172a; background: #f8fafc; box-sizing: border-box;">
+                        <span id="clearC360Btn" onclick="clearConsumer360Search()" style="display: none; position: absolute; right: 36px; color: #64748b; cursor: pointer; font-size: 14px; font-weight: 900; padding: 4px; z-index: 6;" title="Clear">✕</span>
+                        <button type="button" onclick="startVoiceSearch360()" style="position: absolute; right: 5px; width: 28px; height: 28px; border-radius: 8px; border: none; background: #0284c7; color: #ffffff; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; z-index: 6;" title="Voice Search">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                    </div>
+                    <div id="consumer360ResultsList" style="display: none; margin-top: 10px; max-height: 62vh; overflow-y: auto; border-top: 1.5px dashed #cbd5e1; padding-top: 8px; -webkit-overflow-scrolling: touch;"></div>
                 </div>
             </div>
 
@@ -4229,7 +4265,12 @@ function triggerGlobalDataReRender() {
         // 4 कार्ड्स ग्रिड और लास्ट अपडेटेड बार को ऑन करें
         var hubGrid = document.getElementById('mainHubCardsContainer');
         if (hubGrid) hubGrid.style.setProperty("display", "grid", "important");
-        
+        // Search 360 पैनल बंद करें और मुख्य कार्ड्स ग्रिड ऑन करें
+        var c360Box = document.getElementById('consumer360HomeSearchBox');
+        if (c360Box) c360Box.style.setProperty("display", "none", "important");
+
+        var hubGrid = document.getElementById('mainHubCardsContainer');
+        if (hubGrid) hubGrid.style.setProperty("display", "grid", "important");
         var lastUpd = document.getElementById('lastUpdatedLabel');
         if (lastUpd) lastUpd.style.setProperty("display", "flex", "important");
 
@@ -4288,6 +4329,21 @@ function triggerGlobalDataReRender() {
         if (mainContainer) mainContainer.style.setProperty("padding-bottom", "75px", "important");
 
         var isAdmin = isCurrentUserAdmin();
+
+        var c360Box = document.getElementById('consumer360HomeSearchBox');
+        if (c360Box) c360Box.style.setProperty("display", hubName === 'search360' ? "block" : "none", "important");
+
+        if (hubName === 'search360') {
+            if (titleSpan) titleSpan.innerText = "Consumer 360° Search";
+            if (bottomBar) bottomBar.style.setProperty("display", "none", "important");
+            var mrFilterBox = document.getElementById('bottomCardsFilterBox');
+            if (mrFilterBox) mrFilterBox.style.setProperty("display", "none", "important");
+            setTimeout(function() {
+                var inp = document.getElementById('homeConsumer360Input');
+                if (inp) inp.focus();
+            }, 80);
+            return;
+        }
 
         if (hubName === 'dashboard') {
             if (titleSpan) titleSpan.innerText = "Dashboard Overview";
@@ -10096,15 +10152,46 @@ function triggerSilentBackgroundSync() {
         resultsBox.style.display = 'block';
     }
 
+    function buildFullConsumerSearchHaystack(item) {
+        var keysToScan = [
+            "ACCOUNT NO", "Pole Mtr Account ID", "CONNECTION NUMBER",
+            "CONSUMER-NAME", "ADDRESS",
+            "Master Mobile Number", "CONSUMER MOBILE NUMBER", "MOBILE NUMBER NEW", "New Site Mobile No.", "NEW WHATSUP NO.",
+            // All Meter Numbers
+            "BILLED METER NUMBER", "MASTER METER NUMBER", "FIELD METER NUMBER",
+            "FINAL VISITED POLE MTR NO.", "LAST MONTH FINAL MM NO.", "FINAL VISITED MAIN METER NUMBER",
+            "SITE METER NUMBER_APPSHEET", "INENTIVE VISIT METER NUMBER", "REVISIT- MAIN MTR NO.",
+            "SAI PORTAL POLE MTR NO.", "FIELD METER NUMBER (POLE)", "LAST MONTH FINAL PM NO.",
+            "FINAL VISITED POLE METER NO.", "APPSHEET VISIT POLE METER NUMBER",
+            "INVENTIVE VISIT POLE METER NUMBER", "REVISIT- POLE MTR NO.",
+            // All Remarks
+            "CONSUMER REMARK", "SUB REMARK", "LAST 2 MONTHS SITE REMARK", "LAST_MONTH SITE REMARK",
+            "FINAL_MAIN_METER_SITE_REMARK", "APPSHEET MAIN METER SITE REMARK",
+            "INVENTIVE MAIN METER SITE REMARK", "INVENTIVE REVISIT SITE REMARK (MAIN MTR)",
+            "REMARK", "INVENTIVE GENRAL REMARK", "INVENTIVE APP REMARK",
+            "LAST 2 MONTH POLE SITE REMARK", "LAST MONTH POLE SITE REMARK",
+            "FINAL_POLE_METER_SITE_REMARK", "APPSHEET POLE METER SITE REMARK",
+            "INVENTIVE POLE METER SITE REMARK", "INVENTIVE REVISIT SITE REMARK (POLE MTR)",
+            "INVENTIVE POLE METER GENRAL REMARK", "M_REMARK"
+        ];
+        var parts = [item.accountNo || "", item.consumerName || "", item.lastMmNo || "", item.lastPmNo || ""];
+        for (var k = 0; k < keysToScan.length; k++) {
+            var v = item[keysToScan[k]];
+            if (v !== undefined && v !== null && v !== "") parts.push(String(v));
+        }
+        return parts.join(" ").toUpperCase();
+    }
+
     function searchConsumer360Live(queryText) {
         var clearBtn = document.getElementById('clearC360Btn');
         var resultsBox = document.getElementById('consumer360ResultsList');
         if (!resultsBox) return;
 
-        var cleanQ = (queryText || "").toString().replace(/[\r\n\t]+/g, " ").trim().toUpperCase();
+        var rawText = (queryText || "").toString().replace(/[\r\n\t]+/g, " ").trim();
+        var cleanQ = rawText.toUpperCase();
         if (clearBtn) clearBtn.style.display = cleanQ.length > 0 ? 'block' : 'none';
 
-        if (cleanQ.length < 3) {
+        if (cleanQ.length < 2) {
             resultsBox.style.display = 'none';
             resultsBox.innerHTML = '';
             return;
@@ -10114,61 +10201,52 @@ function triggerSilentBackgroundSync() {
         c360SearchTimer = setTimeout(function() {
             var keywords = cleanQ.split(/\s+/).filter(Boolean);
 
-            // 1. पहले लोकल RAM कैशे में तुरंत खोजें (0ms)
-            var localMatched = [];
-            if (globalReportsDatabaseCache && globalReportsDatabaseCache.length > 0) {
-                for (var i = 0; i < globalReportsDatabaseCache.length; i++) {
-                    var item = globalReportsDatabaseCache[i] || {};
-                    var searchHaystack = [
-                        item.accountNo || "",
-                        item.consumerName || getRobustKey(item, "CONSUMER-NAME") || "",
-                        getRobustKey(item, "Master Mobile Number") || "",
-                        getRobustKey(item, "ADDRESS") || "",
-                        getRobustKey(item, "LAST MONTH FINAL MM NO.") || item.lastMmNo || "",
-                        getRobustKey(item, "LAST MONTH FINAL PM NO.") || item.lastPmNo || ""
-                    ].join(" ").toUpperCase();
-
+            var runSearchOnPool = function(allData) {
+                var localMatched = [];
+                for (var i = 0; i < allData.length; i++) {
+                    var item = allData[i] || {};
+                    if (!item._c360Haystack) {
+                        item._c360Haystack = buildFullConsumerSearchHaystack(item);
+                    }
+                    var hay = item._c360Haystack;
                     var allMatch = true;
                     for (var k = 0; k < keywords.length; k++) {
-                        if (searchHaystack.indexOf(keywords[k]) === -1) { allMatch = false; break; }
+                        if (hay.indexOf(keywords[k]) === -1) { allMatch = false; break; }
                     }
                     if (allMatch) {
                         localMatched.push(item);
-                        if (localMatched.length >= 25) break;
+                        if (localMatched.length >= 30) break;
                     }
                 }
-            }
 
-            // ⚡ 0ms Instant Local Search (20,000+ डेटा में बिना इंटरनेट के भी तुरंत खोजेगा)
+                if (localMatched.length > 0) {
+                    renderConsumer360CardsHtml(localMatched, resultsBox);
+                } else if (navigator.onLine && typeof google !== 'undefined' && google.script && google.script.run) {
+                    // यदि लोकल कैशे में न मिले (जैसे अन्य सर्कल/डिवीज़न का डेटा), तो सीधे Google Sheet से लाइव खोजें
+                    resultsBox.innerHTML = '<div style="text-align:center; padding:12px; color:#0284c7; font-size:11.5px; font-weight:800;"><i class="fa-solid fa-spinner fa-spin"></i> पूरी Google Sheet में खोजा जा रहा है...</div>';
+                    resultsBox.style.display = 'block';
+                    google.script.run
+                        .withSuccessHandler(function(srvRes) {
+                            var srvList = (srvRes && Array.isArray(srvRes.results)) ? srvRes.results : [];
+                            renderConsumer360CardsHtml(srvList, resultsBox);
+                        })
+                        .withFailureHandler(function() {
+                            renderConsumer360CardsHtml([], resultsBox);
+                        })
+                        .searchConsumer360Global(rawText);
+                } else {
+                    renderConsumer360CardsHtml([], resultsBox);
+                }
+            };
+
             if (globalReportsDatabaseCache && globalReportsDatabaseCache.length > 0) {
-                renderConsumer360CardsHtml(localMatched, resultsBox);
+                runSearchOnPool(globalReportsDatabaseCache);
             } else {
                 ensureRamCacheLoaded(function(allData) {
-                    var reMatched = [];
-                    for (var i = 0; i < allData.length; i++) {
-                        var item = allData[i] || {};
-                        var hay = [
-                            item.accountNo || "",
-                            item.consumerName || getRobustKey(item, "CONSUMER-NAME") || "",
-                            getRobustKey(item, "Master Mobile Number") || "",
-                            getRobustKey(item, "ADDRESS") || "",
-                            getRobustKey(item, "LAST MONTH FINAL MM NO.") || item.lastMmNo || "",
-                            getRobustKey(item, "LAST MONTH FINAL PM NO.") || item.lastPmNo || ""
-                        ].join(" ").toUpperCase();
-
-                        var ok = true;
-                        for (var k = 0; k < keywords.length; k++) {
-                            if (hay.indexOf(keywords[k]) === -1) { ok = false; break; }
-                        }
-                        if (ok) {
-                            reMatched.push(item);
-                            if (reMatched.length >= 25) break;
-                        }
-                    }
-                    renderConsumer360CardsHtml(reMatched, resultsBox);
+                    runSearchOnPool(allData || []);
                 });
             }
-        }, 80);
+        }, 120);
     }
 
     function clearConsumer360Search() {
